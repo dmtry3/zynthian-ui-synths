@@ -2,7 +2,7 @@
 
 **🇬🇧 English** | **🇷🇺 [Русский](README.ru.md)**
 
-Custom touch-first workstation widgets for **Zynthian** (V5 800×480 & touchscreens) with dynamic 4-encoder binding, authentic DSP scales, live visualizations, and optional `zynthian-ui` patches.
+Custom touch-first workstation widgets for **Zynthian** (V5 800×480 & touchscreens) with dynamic 4-encoder binding, authentic DSP scales, live visualizations, and Tomita widget bundles.
 
 ---
 
@@ -13,7 +13,7 @@ Custom touch-first workstation widgets for **Zynthian** (V5 800×480 & touchscre
 | ![Surge XT](screenshots/surge_xt.png) | ![Dexed](screenshots/dexed.png) |
 | **RipplerX** | **Calf Multi Chorus** |
 | ![RipplerX](screenshots/ripplerx.png) | ![Calf Multi Chorus](screenshots/calf_multi_chorus.png) |
-| **Dragonfly Hall Reverb** | **Menu Highlight** |
+| **Dragonfly Hall Reverb** | **Archived menu patch (disabled)** |
 | ![Dragonfly Hall Reverb](screenshots/dragonfly_hall_reverb.png) | ![Menu Highlight](screenshots/menu_highlight_patch.png) |
 
 ---
@@ -24,11 +24,11 @@ Custom touch-first workstation widgets for **Zynthian** (V5 800×480 & touchscre
 - **2-Way 4-Encoder Sync**: Switching tabs, sub-banks, oscillators, filters, or FX modules instantly rebinds Zynthian's 4 physical encoders; turning encoders or switching pages keeps the UI in sync.
 - **Authentic DSP Scales & Live Visualizers**: Real units (`Hz`/`kHz`, `ms`/`s`, `dB`, semitones, tempo divisions), live LV2 output metering where available, filter Bode curves, ADSR graphs, transfer curves, and oscilloscopes.
 - **`ECO` CPU Tamer**: One-tap polyphony/oversampling cap for heavy synths on Raspberry Pi with clean restore of preset values.
-- **Unified Design System**: Consistent dark Zynthian palette, color-coded tabs, and CPU-friendly `~16 FPS` dirty-checked redraws.
+- **Unified Design System**: Consistent dark Zynthian palette, color-coded tabs, and CPU-friendly `~16 FPS` dirty-checked updates with retained Canvas items.
 
 ---
 
-## Included Synthesizers (10)
+## Included Synthesizers (9)
 
 | Synth | Widget File | Highlights |
 | --- | --- | --- |
@@ -36,7 +36,6 @@ Custom touch-first workstation widgets for **Zynthian** (V5 800×480 & touchscre
 | **Monique** | `zynthian_widget_monique.py` | 6 tabs (`Morph`, `Osc/FM`, `Filter`, `Env/LFO`, `Arp/Seq`, `EQ/FX`), 4 morph faders + MFO, 3 parallel filters, 16-step seq, 7-band EQ |
 | **Vitalium** | `zynthian_widget_vitalium.py` | 6 tabs (`Macro`, `Osc`, `Filter`, `Env`, `LFO`, `FX`), 3 oscs + sample, 3 filters (F1/F2/FX), 6 ENVs, 8 LFO/RND, 8 FX modules, `ECO` tamer |
 | **Vaporizer2** | `zynthian_widget_vaporizer2.py` | 6 tabs (`Macro`, `Osc`, `Filter`, `Env`, `LFO/Arp`, `FX`), 16-slot Mod Matrix, 4× WT oscs + Sampler, 3× 62-model filters, 5 MSEGs, 3 FX busses, `ECO` tamer |
-| **ZynAddSubFX** | `zynthian_widget_zynaddsubfx.py` | 6 tabs (`Main`, `Filter`, `Mod`, `Glide`, `Tone`, `Voice`), 2D Filter/Resonance, ModWheel & Velocity curves, Portamento, `ECO` tamer |
 | **Dexed** | `zynthian_widget_dexed.py` | 6 tabs (`Algo`, `Osc`, `Env`, `Scale`, `LFO`, `Filter`), live 32-algorithm DX7 diagram, 6-OP mixer, 4-stage R1–4/L1–4 2D envelopes, `ECO` voice cap |
 | **RipplerX** | `zynthian_widget_ripplerx.py` | 6 tabs (`Couple`, `Model`, `Body`, `Mallet`, `Noise`, `VelMod`), `A+B`/`A>B` signal flow, 12 acoustic models, 16 mallets, `ECO` partial cap |
 | **Noize Mak3r** | `zynthian_widget_noize_mak3r.py` | 6 tabs (`Osc`, `Filter`, `Env`, `LFO`, `FX`, `Perf`), dual oscs + sub, 11 filter models, 2D ADSR + Free AD, 2 LFOs, Juno Chorus I/II + Reverb/Delay |
@@ -71,65 +70,80 @@ Custom touch-first workstation widgets for **Zynthian** (V5 800×480 & touchscre
 
 ---
 
-## Installation
+## Installation (Tomita)
 
-### Quick Install directly on Zynthian (recommended)
-
-Open Zynthian's terminal (via SSH or Webconf → Interface → Terminal) and run:
-
-```bash
-# Widgets only:
-curl -fsSL https://raw.githubusercontent.com/dmtry3/zynthian-ui-synths/main/install.sh | bash
-
-# Widgets + optional Zynthian UI patches (menu ◆ badge & widget priority) + restart UI:
-curl -fsSL https://raw.githubusercontent.com/dmtry3/zynthian-ui-synths/main/install.sh | bash -s -- --with-patches --restart
-```
-
-### Install from a local clone on Zynthian
+Requires Zynthian UI with `zyngui:widget` support (tested against Tomita `314e5a05`).
+The bundle contains **32 LV2 widgets**, their HTML help and a shared Canvas runtime.
+It extends existing plugins and does not install or change their DSP binaries.
+Sources are in [`ui-synths.zyngui.lv2/`](ui-synths.zyngui.lv2/); plugin URI mappings are in
+[`widgets.json`](widgets.json).
 
 ```bash
-git clone https://github.com/dmtry3/zynthian-ui-synths.git
-cd zynthian-ui-synths
-./install.sh --with-patches --restart
-```
+# On Zynthian, from a clone:
+./install.sh --local
 
-### Remote install from PC / Mac over SSH
-
-```bash
-git clone https://github.com/dmtry3/zynthian-ui-synths.git
-cd zynthian-ui-synths
-
-# Default remote host is root@zynthian.local (or specify your Zynthian IP):
+# From a computer, over SSH:
 ./install.sh root@zynthian.local
-./install.sh root@<zynthian-ip> --with-patches --restart
+
+# Validate the bundle without installing:
+./install.sh --check
+
+# Remove only this widget bundle:
+./install.sh root@zynthian.local --uninstall
 ```
 
-Widgets are installed to `/zynthian/zynthian-ui/zyngui/widgets_user/`.
-
-### Uninstall
+For a direct download on Zynthian:
 
 ```bash
-# Directly on Zynthian (removes only UI Synths widgets & reverts patches):
-curl -fsSL https://raw.githubusercontent.com/dmtry3/zynthian-ui-synths/main/install.sh | bash -s -- --uninstall --restart
-
-# Or from a cloned repo / remotely:
-./install.sh --uninstall --restart
-./install.sh root@<zynthian-ip> --uninstall --restart
+curl -fsSL https://raw.githubusercontent.com/dmtry3/zynthian-ui-synths/main/install.sh | bash
 ```
 
----
+Installation copies the complete `ui-synths.zyngui.lv2` directory to
+`/zynthian/zynthian-plugins/lv2-widgets/` and touches `lv2.stamp`.
+Show the widget again to load an update; a service restart and engine database rebuild
+are unnecessary. `--restart` remains available for an explicit restart.
 
-## Zynthian UI Patches (`patches/`)
+The page list contains only the compact workstation tabs (up to six for each synth).
+Bank and module selectors inside a tab rebind the same four encoders without
+adding pages. All plugin controllers remain available to the widget. Standard
+filter, envelope and drawbar pages keep Zynthian's built-in widgets. Canvas items
+are retained between frames; only changed coordinates and options are sent to Tk.
 
-Optional patches for `/zynthian/zynthian-ui` (see [`patches/README.md`](patches/README.md) for details):
+## Archived patches and ZynAddSubFX
 
-1. **`01-highlight-custom-widgets-in-menu.patch`** — marks engines/effects that have a widget in `widgets_user/` with a blue `◆ ` badge (`#4dabf7`) in Zynthian's engine selector menu.
-2. **`02-prioritize-custom-gui-widget.patch`** — prioritizes `custom_gui_fpath` over built-in Zynthian mini-widgets (`filter`/`envelope`).
-3. **`03-zynaddsubfx-custom-widget.patch`** — wires `zynthian_widget_zynaddsubfx.py` into `zynthian_engine_zynaddsubfx.py`.
+**All three patches in `patches/` are disabled and their files are retained.**
+`--with-patches` and `patches/apply_patches.sh --apply` exit without making changes.
+The patch helper defaults to a read-only check:
 
 ```bash
-# On Zynthian directly (auto-detected) or remotely via user@host:
-./install.sh --check-patches               # check patch status
-./install.sh --with-patches --restart      # apply patches & restart UI
-./install.sh --revert-patches --restart    # revert patches (e.g. before updating Zynthian)
+./install.sh --check-patches
+./install.sh --revert-patches
+# The helper also supports --local and an explicit SSH host.
 ```
+
+Rollback only reverses an archived patch when its reverse check succeeds. It does
+not reset the UI checkout or revert patches from other projects. Installing or
+uninstalling widgets does not apply or revert any UI patch.
+
+ZynAddSubFX's native-engine widget is preserved in [`legacy/`](legacy/), but is not
+installed: its old integration required a UI patch. It is not interchangeable
+with the separate ZynAddSubFX LV2 plugin. Old `widgets_user` copies are left intact;
+Tomita's LV2 resolver does not use them.
+
+Known old per-widget bundles are verified by SHA-256 and preserved in
+`/zynthian/config/ui-synths-backups/` during migration. Modified copies stop the
+installation. Backups are retained after uninstall.
+
+## Development and validation
+
+```bash
+python3 tools/update_metadata.py  # after editing widgets.json
+python3 -m unittest discover -s tests -v
+# Optional: use an actual Tomita base class during the same headless tests:
+TOMITA_UI_DIR=/path/to/zynthian-ui python3 -m unittest discover -s tests -v
+```
+
+Tests cover loading all 32 widgets, tab rendering, Canvas reuse, preservation of
+compact page counts, sub-bank bindings, host designations, x42 refresh counts, install/update/uninstall and
+rollback after a failed bundle replacement. They use a counting Tk backend and
+complement visual testing on the instrument. See [`SPEC.md`](SPEC.md).

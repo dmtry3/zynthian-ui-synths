@@ -2,7 +2,7 @@
 
 **🇬🇧 [English](README.md)** | **🇷🇺 Русский**
 
-Кастомные тачскрин-оболочки для **Zynthian** (V5 800×480 и сенсорные экраны) с динамической привязкой 4 физических энкодеров, реальными шкалами DSP, живой визуализацией и опциональными патчами для `zynthian-ui`.
+Кастомные тачскрин-оболочки для **Zynthian** (V5 800×480 и сенсорные экраны) с динамической привязкой 4 физических энкодеров, реальными шкалами DSP, живой визуализацией и LV2-бандлом виджетов Tomita.
 
 ---
 
@@ -28,7 +28,7 @@
 
 ---
 
-## Синтезаторы (10)
+## Синтезаторы (9)
 
 | Синтезатор | Файл виджета | Возможности |
 | --- | --- | --- |
@@ -36,7 +36,6 @@
 | **Monique** | `zynthian_widget_monique.py` | 6 вкладок (`Morph`, `Osc/FM`, `Filter`, `Env/LFO`, `Arp/Seq`, `EQ/FX`), 4 фейдера морфинга + MFO, 3 параллельных фильтра, 16-шаговый секвенсор, 7-полосный EQ |
 | **Vitalium** | `zynthian_widget_vitalium.py` | 6 вкладок (`Macro`, `Osc`, `Filter`, `Env`, `LFO`, `FX`), 3 осц. + сэмплер, 3 фильтра (F1/F2/FX), 6 ENV, 8 LFO/RND, 8 FX-модулей, `ECO` |
 | **Vaporizer2** | `zynthian_widget_vaporizer2.py` | 6 вкладок (`Macro`, `Osc`, `Filter`, `Env`, `LFO/Arp`, `FX`), матрица модуляции на 16 слотов, 4× WT осц. + сэмплер, 3× 62-модельных фильтра, 5 MSEG, 3 шины FX, `ECO` |
-| **ZynAddSubFX** | `zynthian_widget_zynaddsubfx.py` | 6 вкладок (`Main`, `Filter`, `Mod`, `Glide`, `Tone`, `Voice`), 2D-пэд Filter/Resonance, кривые ModWheel и Velocity, Portamento, `ECO` |
 | **Dexed** | `zynthian_widget_dexed.py` | 6 вкладок (`Algo`, `Osc`, `Env`, `Scale`, `LFO`, `Filter`), живая диаграмма 32 алгоритмов DX7, микшер 6 операторов, 2D-огибающие R1–4/L1–4, `ECO` |
 | **RipplerX** | `zynthian_widget_ripplerx.py` | 6 вкладок (`Couple`, `Model`, `Body`, `Mallet`, `Noise`, `VelMod`), схема `A+B`/`A>B`, 12 акустических моделей, 16 молоточков, `ECO` |
 | **Noize Mak3r** | `zynthian_widget_noize_mak3r.py` | 6 вкладок (`Osc`, `Filter`, `Env`, `LFO`, `FX`, `Perf`), 2 осц. + sub, 11 моделей фильтров, 2D ADSR + Free AD, 2 LFO, Juno Chorus I/II + Reverb/Delay |
@@ -71,65 +70,82 @@
 
 ---
 
-## Установка
+## Установка (Tomita)
 
-### Быстрая установка одной командой прямо на Zynthian (рекомендуется)
-
-Откройте терминал Zynthian (по SSH или через Webconf → Interface → Terminal) и выполните:
-
-```bash
-# Только виджеты:
-curl -fsSL https://raw.githubusercontent.com/dmtry3/zynthian-ui-synths/main/install.sh | bash
-
-# Виджеты + опциональные патчи Zynthian UI (значок ◆ в меню и приоритет виджетов) + перезапуск UI:
-curl -fsSL https://raw.githubusercontent.com/dmtry3/zynthian-ui-synths/main/install.sh | bash -s -- --with-patches --restart
-```
-
-### Установка из локального клона на Zynthian
+Нужен Zynthian с поддержкой `zyngui:widget` (проверено по Tomita `314e5a05`).
+Бандл содержит **32 LV2-виджета**, HTML-справку и общий код Canvas.
+Он дополняет установленные плагины, не устанавливая и не меняя их DSP-бинарники.
+Исходники находятся в [`ui-synths.zyngui.lv2/`](ui-synths.zyngui.lv2/), URI плагинов —
+в [`widgets.json`](widgets.json).
 
 ```bash
-git clone https://github.com/dmtry3/zynthian-ui-synths.git
-cd zynthian-ui-synths
-./install.sh --with-patches --restart
-```
+# Из клона на Zynthian:
+./install.sh --local
 
-### Удалённая установка с компьютера (PC / Mac) по SSH
-
-```bash
-git clone https://github.com/dmtry3/zynthian-ui-synths.git
-cd zynthian-ui-synths
-
-# По умолчанию используется root@zynthian.local (или укажите IP вашего Zynthian):
+# С компьютера по SSH:
 ./install.sh root@zynthian.local
-./install.sh root@<zynthian-ip> --with-patches --restart
+
+# Проверка бандла без установки:
+./install.sh --check
+
+# Удаление только этого бандла:
+./install.sh root@zynthian.local --uninstall
 ```
 
-Виджеты устанавливаются в `/zynthian/zynthian-ui/zyngui/widgets_user/`.
-
-### Удаление
+Установка одной командой на Zynthian:
 
 ```bash
-# Прямо на Zynthian (удалит только виджеты UI Synths и откатит патчи):
-curl -fsSL https://raw.githubusercontent.com/dmtry3/zynthian-ui-synths/main/install.sh | bash -s -- --uninstall --restart
-
-# Или из клона / удалённо по SSH:
-./install.sh --uninstall --restart
-./install.sh root@<zynthian-ip> --uninstall --restart
+curl -fsSL https://raw.githubusercontent.com/dmtry3/zynthian-ui-synths/main/install.sh | bash
 ```
 
----
+Установщик копирует полный `ui-synths.zyngui.lv2` в
+`/zynthian/zynthian-plugins/lv2-widgets/` и обновляет `lv2.stamp`.
+Чтобы загрузить новую версию, откройте виджет снова. Перезапуск UI и перестроение
+базы движков не нужны. Для явного перезапуска оставлен флаг `--restart`.
 
-## Патчи для Zynthian UI (`patches/`)
+В списке остаются только компактные страницы оболочки: у синтезаторов — до шести
+тематических вкладок. Подбанки и модули внутри вкладки перепривязывают те же
+четыре энкодера, не добавляя страниц. Все контроллеры плагина остаются доступны
+виджету. Страницы с обозначениями фильтра, огибающей или drawbar показывают
+встроенные виджеты Zynthian. Элементы Canvas используются повторно; в Tk
+отправляются только изменившиеся координаты и свойства.
 
-Опциональные патчи для `/zynthian/zynthian-ui` (подробнее в [`patches/README.md`](patches/README.md)):
+## Архив патчей и ZynAddSubFX
 
-1. **`01-highlight-custom-widgets-in-menu.patch`** — выделяет синты и эффекты, у которых есть кастомный виджет в `widgets_user/`, префиксом `◆ ` и голубым цветом (`#4dabf7`) в списке выбора движков Zynthian.
-2. **`02-prioritize-custom-gui-widget.patch`** — даёт `custom_gui_fpath` приоритет над встроенными мини-виджетами Zynthian (`filter`/`envelope`).
-3. **`03-zynaddsubfx-custom-widget.patch`** — подключает `zynthian_widget_zynaddsubfx.py` в `zynthian_engine_zynaddsubfx.py`.
+**Все три патча в `patches/` отключены, их файлы сохранены.**
+`--with-patches` и `patches/apply_patches.sh --apply` завершаются без изменений.
+Скрипт патчей по умолчанию выполняет только проверку:
 
 ```bash
-# Прямо на Zynthian (определяется автоматически) или удалённо с указанием user@host:
-./install.sh --check-patches               # проверить статус патчей
-./install.sh --with-patches --restart      # применить патчи и перезапустить UI
-./install.sh --revert-patches --restart    # откатить патчи (например, перед обновлением Zynthian)
+./install.sh --check-patches
+./install.sh --revert-patches
+# Также поддерживаются --local и явный SSH-хост.
 ```
+
+Откат выполняется только для патча, обратное применение которого прошло проверку.
+Сброса checkout UI и отката патчей других проектов нет. Установка и удаление
+виджетов не применяют и не откатывают патчи UI.
+
+Виджет встроенного движка ZynAddSubFX сохранён в [`legacy/`](legacy/), но не
+устанавливается: его прежнее подключение требовало патча UI. Он не подходит
+для отдельного LV2-плагина ZynAddSubFX. Старые копии в `widgets_user` остаются
+на месте; LV2-загрузчик Tomita их не использует.
+
+При миграции известные старые бандлы проверяются по SHA-256 и сохраняются в
+`/zynthian/config/ui-synths-backups/`. Изменённые копии останавливают установку.
+Резервные копии остаются после удаления нового бандла.
+
+## Разработка и проверка
+
+```bash
+python3 tools/update_metadata.py  # после изменения widgets.json
+python3 -m unittest discover -s tests -v
+# Проверка с настоящим базовым классом Tomita:
+TOMITA_UI_DIR=/path/to/zynthian-ui python3 -m unittest discover -s tests -v
+```
+
+Тесты проверяют загрузку 32 виджетов, отрисовку вкладок, повторное использование
+Canvas, компактное число страниц, перепривязку подбанков, обозначения контроллеров, обновления x42,
+установку/обновление/удаление и восстановление прежнего бандла при ошибке замены.
+Tk заменён счётчиком операций; визуальная проверка на инструменте выполняется
+отдельно. Подробности — [`SPEC.md`](SPEC.md).

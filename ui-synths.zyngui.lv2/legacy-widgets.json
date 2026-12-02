@@ -1,0 +1,194 @@
+[
+  {
+    "bundle": "aether-zyngui.lv2",
+    "file": "zynthian_widget_aether.py",
+    "sha256": "9bc0de80c225c1f60338444970d0cf3b1352d98f85b7c0ddf05b918b9d519ea6",
+    "manifest_sha256": "ad96061054792680a7f2a5e7f069db8ff8c3f7f7a43b4dec5dbcd0aafc4fde87"
+  },
+  {
+    "bundle": "argotlunar2-zyngui.lv2",
+    "file": "zynthian_widget_argotlunar2.py",
+    "sha256": "870f5a5b505e228ac0a679dba4696f7e74766ca360054f848d141a70ca298799",
+    "manifest_sha256": "cfac388e5ec57796b6ae58ba71de1d7fc543f7728f6942d87c9c0114c938c907"
+  },
+  {
+    "bundle": "calf_crusher-zyngui.lv2",
+    "file": "zynthian_widget_calf_crusher.py",
+    "sha256": "e718447f09004810b052ea6b9a60caf2ffd22a98408087237441e89271f3f584",
+    "manifest_sha256": "73d83af1622f1e2af6072429b2d410a3f39c49695707f71734512774b86be75d"
+  },
+  {
+    "bundle": "calf_multi_chorus-zyngui.lv2",
+    "file": "zynthian_widget_calf_multi_chorus.py",
+    "sha256": "fc478a964ffc96bb399da08a448330cc3b2804ed7c88a0ccc826435bb1e18362",
+    "manifest_sha256": "9edd8a1a7f282a6a370613f31a2dc1dd3ada12c5a9c9138d397183e3db027d49"
+  },
+  {
+    "bundle": "calf_organ-zyngui.lv2",
+    "file": "zynthian_widget_calf_organ.py",
+    "sha256": "6ebc85492c07c37e1ad3d209899fda1e117823e806d2957ae7d92abbd3dbd457",
+    "manifest_sha256": "6ffb97ee2b115c7311e6423a36cbe8d088776b07a3f2dac985cc52466eb5c89d"
+  },
+  {
+    "bundle": "calf_reverb-zyngui.lv2",
+    "file": "zynthian_widget_calf_reverb.py",
+    "sha256": "e22db7c8092805619cefc7a10846f892708323d8eed1d073bcf9711dd58ba519",
+    "manifest_sha256": "f54cfd685a294a8dc8fc39fc7aa09a99d5d3f724794a5874f5f262117f1cc757"
+  },
+  {
+    "bundle": "calf_saturator-zyngui.lv2",
+    "file": "zynthian_widget_calf_saturator.py",
+    "sha256": "7b4bdc2292588bdc15707d56d0a1c7e25cce2f0d0cd34d87415aa6f0e9b035d5",
+    "manifest_sha256": "f7f0c1292bb1cf1e8a4f65433e6aa2779361e04c2bc16440b7a0a49b1fb34f06"
+  },
+  {
+    "bundle": "calf_sidechain_compressor-zyngui.lv2",
+    "file": "zynthian_widget_calf_sidechain_compressor.py",
+    "sha256": "f456f764fd90519a9bd561f448a1f435e655325c570c6355e33f222b53adf77d",
+    "manifest_sha256": "34234bd59c98c68a0f0314bcb4c4372b2de15a4302078a1866835c2691f60db5"
+  },
+  {
+    "bundle": "calf_stereo_tools-zyngui.lv2",
+    "file": "zynthian_widget_calf_stereo_tools.py",
+    "sha256": "f658a9e2efdea84f8b89bb39e493da2f6627b45f2b320d41065e4b781f3b2b9b",
+    "manifest_sha256": "374960b989b532838b724cb26b9c02a3d6139aea9c4b34b02aa601be690fe97d"
+  },
+  {
+    "bundle": "calf_tape_simulator-zyngui.lv2",
+    "file": "zynthian_widget_calf_tape_simulator.py",
+    "sha256": "2cf793c9b76fffa927f0a37f41c4a1dcd8fa9b613ee40ad6794fe72b91285b3a",
+    "manifest_sha256": "3124912398eb55274317e5be05e65172d08862780b173a8298e56b5374c440f5"
+  },
+  {
+    "bundle": "calf_transient_designer-zyngui.lv2",
+    "file": "zynthian_widget_calf_transient_designer.py",
+    "sha256": "ed9af8dc8119ab41c6fc0c879d48835fd7dc5b1fd90d38108037e0449689e537",
+    "manifest_sha256": "8e7e842e490575fc3421d1c51537d670a5b5a67d5bda1c1eb79eb84558aae4ba"
+  },
+  {
+    "bundle": "chowtapemodel-zyngui.lv2",
+    "file": "zynthian_widget_chowtapemodel.py",
+    "sha256": "11939ad97dcf34619049629e0d4283bbdb232ac583d44ae27bbd258b77fb5302",
+    "manifest_sha256": "27004923ddab91ce90fe9b3b986a6f8203fdb6c039b6870cef2530fbbee96f55"
+  },
+  {
+    "bundle": "dexed-zyngui.lv2",
+    "file": "zynthian_widget_dexed.py",
+    "sha256": "177e12a441fb46b204a78191bce22c0eb818b8139999df01e98332c7f690566a",
+    "manifest_sha256": "f32119027dc43e040ee172301af7a56e6a67b3f43b3a53e55e72dbef6d19fb70"
+  },
+  {
+    "bundle": "dragonfly_hall_reverb-zyngui.lv2",
+    "file": "zynthian_widget_dragonfly_hall_reverb.py",
+    "sha256": "484a6e74e97f8429d7d2dbbfef4819b4fce066fbda84dd74966dd11972842eb1",
+    "manifest_sha256": "64e26caa495bde9309ccca44e0e41d5e0ce71ccef8488512cdae32344fda5bf6"
+  },
+  {
+    "bundle": "dragonfly_plate_reverb-zyngui.lv2",
+    "file": "zynthian_widget_dragonfly_plate_reverb.py",
+    "sha256": "b96fe14f0583b63f6290eee0150aa8395df88d51f1061789529ac1b61bd2755b",
+    "manifest_sha256": "54a3cc18fc8f1d85e5885ece67cb5d5f73008227c6c2db8f0626668e574e475e"
+  },
+  {
+    "bundle": "dragonfly_room_reverb-zyngui.lv2",
+    "file": "zynthian_widget_dragonfly_room_reverb.py",
+    "sha256": "9755bbb9feaa3ac35bb5b51befc02f07d836b2deca106b44d7cda927cd0166c9",
+    "manifest_sha256": "283421d44e4777b535103f2eab8dd4542f38a94178c0d2a9b57141592f485eaa"
+  },
+  {
+    "bundle": "luftikus-zyngui.lv2",
+    "file": "zynthian_widget_luftikus.py",
+    "sha256": "3f479d861f7731a49286149cb71744667543843f8a7b708f61b4b5e0745941a9",
+    "manifest_sha256": "ac3f03118aebc160c4045ba6a562f6cc6aaf6acaea2082c150f75c43880ad726"
+  },
+  {
+    "bundle": "monique-zyngui.lv2",
+    "file": "zynthian_widget_monique.py",
+    "sha256": "c9771cc7edc346dd3da99cd5a93d3d233af10c87628308dbd2852d284d2f2296",
+    "manifest_sha256": "59c88c128e68775a72816a3fd9b7dc3b0e08ea0ef51ef63d4b48291561f1f03f"
+  },
+  {
+    "bundle": "noize_mak3r-zyngui.lv2",
+    "file": "zynthian_widget_noize_mak3r.py",
+    "sha256": "23b87d2fc8265843a6318e504f7706850d5ef65c696a85492104236c3e2ff3c3",
+    "manifest_sha256": "0b1098e44ca480d0e1ad89888ca2b43655e1830b556b1b2b9443d7ba85b82015"
+  },
+  {
+    "bundle": "ob-xf-zyngui.lv2",
+    "file": "zynthian_widget_ob-xf.py",
+    "sha256": "f4f84ea4c08b702260fe9ca2b777f82f8f803bf2a933cb82bfecab7fb175d0c3",
+    "manifest_sha256": "660bd31c15b4b7a39f7597110506c1a995c81ebd26b72a094a6671f70b08360b"
+  },
+  {
+    "bundle": "ripplerx-zyngui.lv2",
+    "file": "zynthian_widget_ripplerx.py",
+    "sha256": "bb6cc1957ab06963e66502db94ca2fe6e97d969e6dc236ae7d24dcc5c39f3107",
+    "manifest_sha256": "6de6fe47e6b8edcb0f09adc9f251009d35fd9c9a4000bfb2a85c4b4b526dd8fa"
+  },
+  {
+    "bundle": "shiroverb-zyngui.lv2",
+    "file": "zynthian_widget_shiroverb.py",
+    "sha256": "108124fceddc07bbdfd4321df3a9513503e2e8c6c12e2aa642d0ec7e50f4724e",
+    "manifest_sha256": "2f2a7b654192e46351174105e55797bd9d1b6e5545a4abba70c08c977a68354f"
+  },
+  {
+    "bundle": "surge_xt-zyngui.lv2",
+    "file": "zynthian_widget_surge_xt.py",
+    "sha256": "34a88bdb856c2a8550ea6defde4e84568156b64e259e4bf7ae1834b7de86cc9d",
+    "manifest_sha256": "650df5b12b700e6d2c5c30727f34e046cbe82ca70ee9e0a939fa71195409c058"
+  },
+  {
+    "bundle": "tal-dub-3-zyngui.lv2",
+    "file": "zynthian_widget_tal-dub-3.py",
+    "sha256": "0f91326ff1a92cc4a2693e7f47b9aee43ce00a16c59b1dae9d65fb0e98d51730",
+    "manifest_sha256": "fd0d843ef40920c640f40c993a93fbf7bff63bdd60c2a5fe182a0030e907741c"
+  },
+  {
+    "bundle": "temper-zyngui.lv2",
+    "file": "zynthian_widget_temper.py",
+    "sha256": "990279f384ada3003f5f4a868ec2c2dbd53a3b92c86a8c9c7841954c67d44f72",
+    "manifest_sha256": "75369e3ff27cb6e12d2334e345124aa420346ead8e3c70621f15c1abf760373e"
+  },
+  {
+    "bundle": "vaporizer2-zyngui.lv2",
+    "file": "zynthian_widget_vaporizer2.py",
+    "sha256": "b5a0b622b5dd97448b715a185d50d73b0bf2959d71636555efdeaade384d59c5",
+    "manifest_sha256": "9315476519908163279e3b0bb3b9004f352ff5677fa2faa1fc7f0b3c41926589"
+  },
+  {
+    "bundle": "vitalium-zyngui.lv2",
+    "file": "zynthian_widget_vitalium.py",
+    "sha256": "c13f35442b52c47577a7a1da7dac72c73dd8b03381f77c7a278e9f983de57cb8",
+    "manifest_sha256": "79ec25622acd404bedf67dba27e325c896d3987494f7c05495515195a5520e4f"
+  },
+  {
+    "bundle": "x42-comp_-_dynamic_compressor_mono-zyngui.lv2",
+    "file": "zynthian_widget_x42-comp_-_dynamic_compressor_mono.py",
+    "sha256": "c3cf50f68a0a6bef1dce2015b76a8e284ef534acc59e420c560a3b4adfb945a9",
+    "manifest_sha256": "9571e10f47c45cda1dbb020ae9fea7eed6dbfb0e5c1a1306633222a7687b0461"
+  },
+  {
+    "bundle": "x42-comp_-_dynamic_compressor_stereo-zyngui.lv2",
+    "file": "zynthian_widget_x42-comp_-_dynamic_compressor_stereo.py",
+    "sha256": "05f3f4c21efc2444ef2299c3c6ba61e09f975fe97db884ce79b5d5547f5952ac",
+    "manifest_sha256": "a04fecf36f34825c65aa58196bd180767be5607907586e4272f4bdf8bc0357a2"
+  },
+  {
+    "bundle": "x42-dpl_-_digital_peak_limiter_mono-zyngui.lv2",
+    "file": "zynthian_widget_x42-dpl_-_digital_peak_limiter_mono.py",
+    "sha256": "9d36cea41f9e84c1b66c9ce1f78ebc73bcb42404a553cd7f05b2de5744cf372a",
+    "manifest_sha256": "1e04bd09fb818a3f26280c65a4abcf69cbe957a683bae24edc1a9b56cc31f9a7"
+  },
+  {
+    "bundle": "x42-dpl_-_digital_peak_limiter_stereo-zyngui.lv2",
+    "file": "zynthian_widget_x42-dpl_-_digital_peak_limiter_stereo.py",
+    "sha256": "0214d5500429df4cdd99d055bb30e4c95feb04b8063041f34953b55e95a52e95",
+    "manifest_sha256": "e84d88951ad5ca87a4db0abaa96a2982ae12908eaccc7ac36a6267152cf4b8ca"
+  },
+  {
+    "bundle": "yk_chorus-zyngui.lv2",
+    "file": "zynthian_widget_yk_chorus.py",
+    "sha256": "d63701af0cab006bb03486ad7f0bbc87c6d6a0041a7b8bd29629c5def6c96563",
+    "manifest_sha256": "7221108063cee3967cda468d81a6ec9d8db77fdbe02f04130981a1dab916b05a"
+  }
+]

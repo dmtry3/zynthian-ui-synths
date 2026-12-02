@@ -1,3 +1,9 @@
+> Актуализация 2026-12-01: сначала следовать SPEC.md и требованиям Tomita
+> zynthian-lv2-plugin. Исходники LV2-виджетов находятся в ui-synths.zyngui.lv2/.
+> Установка — полный бандл в zynthian-plugins/lv2-widgets, без патчей UI.
+> Старые указания ниже про widgets_user, приоритет оболочки и удаление
+> filter/envelope обозначений отменены. ZynAddSubFX сохранён в legacy/.
+
 # Требования и стандарты к виджетам (`zynthian-ui-synths`)
 
 Все оболочки (кастомные виджеты синтезаторов для Zynthian V5 800×480) должны обязательно проходить следующие условия и критерии качества:
@@ -50,12 +56,10 @@
   - **Проверка реальных ключей `zynthian_lv2` обязательна**: для LV2-плагинов на базе `lv2:Parameter` / `patch:writable` (например, JUCE-плагины вроде Vaporizer2) Zynthian (`zynthian_lv2.get_plugin_ports`) добавляет к `symbol` префикс из URI плагина (например, `VASTvaporizer2_m_fFilterCutoff_Filter1` вместо `m_fFilterCutoff_Filter1`). Всегда проверяй реальные ключи `controllers_dict` на Zynthian через `zynthian_lv2.get_plugin_ports(<plugin_url>)` и индексируй как полный `symbol`, так и суффикс без префикса плагина, иначе `ctrl_screens_dict` окажется пустым и страницы энкодеров не появятся.
 
 ## 7. Обновление оболочек на Zynthian
-- Все виджеты (`zynthian_widget_*.py`) устанавливаются и обновляются на Zynthian с локального компьютера одной командой:
-  ```bash
-  cd /home/demetry/projects/zynthian-ui-synths && ./install.sh
-  ```
-- По умолчанию `install.sh` копирует все `zynthian_widget_*.py` по `scp` на `root@10.0.99.99` в каталог `/zynthian/zynthian-ui/zyngui/widgets_user/`. Для другого адреса можно передать хост аргументом:
-  ```bash
-  ./install.sh root@<zynthian-ip>
-  ```
-- После обновления загрузи/перезагрузи цепочку с синтом в Zynthian (или перезапусти сервис `ssh root@10.0.99.99 systemctl restart zynthian`, если синт уже был открыт).
+- `./install.sh root@zynthian.local` устанавливает полный LV2-бандл.
+- `./install.sh --check` проверяет исходники без установки.
+- Патчи UI отключены; их файлы остаются в patches/ для просмотра и отката.
+- Список содержит только компактные страницы оболочки (у синтезаторов — до 6),
+  без добавления сырых страниц LV2. Подбанки перепривязывают те же 4 энкодера.
+- Все контроллеры и их обозначения сохраняются. Canvas-элементы
+  переиспользуются; refresh_gui вызывается штатным циклом Zynthian.

@@ -1,0 +1,13 @@
+# DRAFT: license confirmation and a fresh instrument screenshot are pending.
+title: "UI Synths"
+icon: "Art/zui_control_widget_surge_xt.png"
+author: "dmtry3"
+license: "NOASSERTION"
+source_url: "https://github.com/dmtry3/zynthian-ui-synths.git"
+size: "1485149"
+content: "zynthian-plugins/lv2-widgets/ui-synths.zyngui.lv2"
+description: "Touch workstation widgets for 32 existing LV2 plugins.<br/>
+
+Tabbed synthesizer and effect controls, four-encoder binding, interactive graphs
+and HTML help for Zynthian Tomita. Requires the corresponding plugins to be installed.
+"
