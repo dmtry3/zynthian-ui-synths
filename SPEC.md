@@ -2,8 +2,7 @@
 
 Case B of zynthian-lv2-plugin: touch workstation widgets for existing LV2 plugins.
 The name, DSP, plugin URIs and controller symbols remain unchanged. This migration
-was requested on 2026-12-01; all three UI patches must stay disabled and their
-files must remain available.
+was requested on 2026-12-01; UI patches remain disabled and archived in `patches/`.
 
 ## Identity and delivery
 
@@ -33,13 +32,14 @@ workstation design. No new audio meters are added.
 The full-height, tabbed workstation layout is intentional: it has interactive
 sliders, 2D handles and module/bank selectors. Tab/bank changes keep the four
 physical encoders bound to the corresponding controls. Drag and double-tap
-behavior is preserved. As clarified by the user, the visible page list contains
-only the compact workstation tabs: up to six per synth, with sub-banks and modules
-rebinding the existing four encoders. Raw LV2 pages are not appended. All plugin
-controllers remain intact; the original page map is retained internally only for
-widget destruction/hot reload. An out-of-range old page index resets to zero.
-This preserves the established workstation navigation instead of exposing the
-plugin's full port-group page list. Host filter,
+behavior is preserved. By default, the visible page list contains only the
+compact workstation tabs (up to six per synth), with sub-banks and modules
+rebinding the existing four encoders. A compact top-right `A` toggle button in
+the widget header switches between this compact view and an expanded page list
+that appends all original raw LV2 pages (prefixing collisions with `· `). All
+plugin controllers remain intact; the original page map is retained internally
+for the `A` toggle and restored on widget destruction/hot reload. An out-of-range
+old page index resets to zero. Host filter,
 envelope and drawbar designations are preserved, so designated pages display
 Zynthian's standard graphs. Port symbols and LV2 port groups are not modified.
 Theme background, panel and text colors come from Zynthian; semantic tab accents
@@ -125,9 +125,8 @@ resolution after simulating removal of the known legacy wrappers in that private
 world. This does not install files or change the running UI, chains or audio.
 Visual validation after an actual installation is still required.
 
-The `package/` catalog entry is a draft. Author dmtry3 is taken from the repository
-identity; license confirmation is pending (`NOASSERTION` is a placeholder for an
-undeclared license, not a license grant). Its screenshot is the existing Surge XT
-image, not a new screenshot of this migration. Confirm the license and add its
-LICENSE text, refresh the screenshot on the instrument, then review the catalog
-package before publishing. No catalog PR or release tag is requested in this task.
+The `package/` catalog entry uses author `dmtry3` (from the repository identity)
+and license `GPL-3.0-or-later` (matching `LICENSE`). Its screenshot is still the
+existing Surge XT image, not a new screenshot of this migration: refresh the
+screenshot on the instrument, then review the catalog package before publishing.
+No catalog PR or release tag is requested in this task.

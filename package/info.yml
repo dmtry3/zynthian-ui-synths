@@ -1,10 +1,10 @@
-# DRAFT: license confirmation and a fresh instrument screenshot are pending.
+# DRAFT: fresh instrument screenshot is pending.
 title: "UI Synths"
 icon: "Art/zui_control_widget_surge_xt.png"
 author: "dmtry3"
-license: "NOASSERTION"
+license: "GPL-3.0-or-later"
 source_url: "https://github.com/dmtry3/zynthian-ui-synths.git"
-size: "1485149"
+size: "1546492"
 content: "zynthian-plugins/lv2-widgets/ui-synths.zyngui.lv2"
 description: "Touch workstation widgets for 32 existing LV2 plugins.<br/>
 
