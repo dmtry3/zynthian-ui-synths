@@ -4,7 +4,7 @@ icon: "Art/zui_control_widget_surge_xt.png"
 author: "dmtry3"
 license: "GPL-3.0-or-later"
 source_url: "https://github.com/dmtry3/zynthian-ui-synths.git"
-size: "1546492"
+size: "1551083"
 content: "zynthian-plugins/lv2-widgets/ui-synths.zyngui.lv2"
 description: "Touch workstation widgets for 32 existing LV2 plugins.<br/>
 

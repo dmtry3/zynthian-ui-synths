@@ -762,8 +762,8 @@ class zynthian_widget_calf_sidechain_compressor(_ui_synths_common.SynthsWidgetBa
         c.create_text(tx1, y0 + (by0 - y0) / 2, text=val_txt, anchor="e", fill=COL_TEXT, font=val_f)
         c.create_rectangle(tx0, by0, tx1, by1, fill=COL_TRACK, outline="")
         fx = tx0 + n * (tx1 - tx0)
-        if fx > tx0 + 1:
-            c.create_rectangle(tx0, by0, fx, by1, fill=accent, outline="")
+        c.create_rectangle(tx0, by0, max(tx0, fx), by1, fill=accent, outline="",
+                           state="normal" if fx > tx0 + 1 else "hidden")
         c.create_line(fx, by0, fx, by1, fill="#ffffff", width=2)
         self.hitboxes.append((x0, y0, x1, y1, "hfader", {"key": key, "tx0": tx0, "tx1": tx1}))
 
@@ -873,8 +873,9 @@ class zynthian_widget_calf_sidechain_compressor(_ui_synths_common.SynthsWidgetBa
                       fill="#42475c", dash=(4, 4), width=1)
         c.create_line(pts, fill=accent if not byp else COL_DIM, width=2.8)
 
-        # Live operating point crosshair (In dB, Out dB)
-        if (is_live or use_sim) and self._in_db > -59.0:
+        # Live operating point (In dB, Out dB) — stable slots, no full-graph dashed crosshairs
+        op_on = (is_live or use_sim) and self._in_db > -59.0
+        if op_on:
             live_in = max(x_min_db, min(x_max_db, self._in_db))
             if is_live:
                 # Dynamic position reflecting real GR + makeup
@@ -891,15 +892,13 @@ class zynthian_widget_calf_sidechain_compressor(_ui_synths_common.SynthsWidgetBa
             cy = db_to_y(live_out)
             active_comp = (self._gr_db < -0.4) and not byp
             dot_col = COL_GR_HIGH if active_comp else "#74c0fc"
-
-            # Input/Output thin live axis activity bars
-            c.create_line(gx0, gy1, cx, gy1, fill=dot_col, width=3)
-            c.create_line(gx0, gy1, gx0, cy, fill=dot_col, width=3)
-            # Crosshair guides
-            c.create_line(cx, gy0, cx, gy1, fill="#495066", dash=(2, 3))
-            c.create_line(gx0, cy, gx1, cy, fill="#495066", dash=(2, 3))
-            # Glowing operating point
-            c.create_oval(cx - 6, cy - 6, cx + 6, cy + 6, fill=dot_col, outline="#ffffff", width=1.5)
+            c.create_line(gx0, gy1, cx, gy1, fill=dot_col, width=3, state="normal")
+            c.create_line(gx0, gy1, gx0, cy, fill=dot_col, width=3, state="normal")
+            c.create_oval(cx - 6, cy - 6, cx + 6, cy + 6, fill=dot_col, outline="#ffffff", width=1.5, state="normal")
+        else:
+            c.create_line(gx0, gy1, gx0, gy1, fill="#74c0fc", width=3, state="hidden")
+            c.create_line(gx0, gy1, gx0, gy1, fill="#74c0fc", width=3, state="hidden")
+            c.create_oval(gx0 - 6, gy1 - 6, gx0 + 6, gy1 + 6, fill="#74c0fc", outline="#ffffff", width=1.5, state="hidden")
 
         # Node 1 (Primary Knee Node): sits at (thr_db, clamped(thr_db + mk_db))
         knee_y_db = max(y_min_db, min(y_max_db, thr_db + mk_db))
@@ -950,28 +949,26 @@ class zynthian_widget_calf_sidechain_compressor(_ui_synths_common.SynthsWidgetBa
             c.create_text(bar_x0 - 5, ty, text=lbl, anchor="e", fill=COL_DIM,
                           font=self._font(self._fs(0.64)))
 
-        # Segmented gradient GR fill descending from 0 dB (top) downward
+        # Segmented gradient GR fill descending from 0 dB (top) downward (stable 3-band slots)
         gr_mag = min(max_gr_db, max(0.0, -self._gr_db))
-        if gr_mag > 0.1 and not byp:
-            # Draw in 3 colored vertical bands for smooth amber -> orange -> red gradient
-            bands = [
-                (0.0,  6.0,  COL_GR_LOW),
-                (6.0,  15.0, COL_GR_MID),
-                (15.0, 30.0, COL_GR_HIGH),
-            ]
-            for b0, b1, bcol in bands:
-                if gr_mag <= b0:
-                    break
-                seg_top = bar_y0 + (b0 / max_gr_db) * bar_h
-                seg_bot = bar_y0 + (min(gr_mag, b1) / max_gr_db) * bar_h
-                if seg_bot > seg_top + 0.5:
-                    c.create_rectangle(bar_x0 + 2, seg_top, bar_x1 - 2, seg_bot, fill=bcol, outline="")
+        bands = (
+            (0.0,  6.0,  COL_GR_LOW),
+            (6.0,  15.0, COL_GR_MID),
+            (15.0, 30.0, COL_GR_HIGH),
+        )
+        for b0, b1, bcol in bands:
+            seg_top = bar_y0 + (b0 / max_gr_db) * bar_h
+            seg_bot = bar_y0 + (min(gr_mag, b1) / max_gr_db) * bar_h if (gr_mag > b0 and not byp) else seg_top
+            vis = (gr_mag > 0.1 and not byp and seg_bot > seg_top + 0.5)
+            c.create_rectangle(bar_x0 + 2, seg_top, bar_x1 - 2, seg_bot if vis else seg_top,
+                               fill=bcol, outline="", state="normal" if vis else "hidden")
 
-        # Peak-hold bar
+        # Peak-hold bar (stable slot)
         pk_mag = min(max_gr_db, max(0.0, -self._gr_peak_db))
-        if pk_mag > 0.25 and not byp:
-            py = bar_y0 + (pk_mag / max_gr_db) * bar_h
-            c.create_line(bar_x0 + 1, py, bar_x1 - 1, py, fill="#ffffff", width=2.2)
+        pk_vis = pk_mag > 0.25 and not byp
+        py = bar_y0 + (pk_mag / max_gr_db) * bar_h if pk_vis else bar_y0
+        c.create_line(bar_x0 + 1, py, bar_x1 - 1, py, fill="#ffffff", width=2.2,
+                      state="normal" if pk_vis else "hidden")
 
         # Bottom Clip / Sim indicator strip inside GR box
         led_y = vy1 - 11
@@ -1216,10 +1213,10 @@ class zynthian_widget_calf_sidechain_compressor(_ui_synths_common.SynthsWidgetBa
         # Shaded combined response area
         c.create_polygon(poly_sum, fill="#1a2c3d" if not byp else "#20222b", outline="")
 
-        # Individual band dashed curves when both bands are active
-        if f1_active and f2_active:
-            c.create_line(pts_f1, fill="#3472a8", width=1.4, dash=(3, 3))
-            c.create_line(pts_f2, fill="#b06522", width=1.4, dash=(3, 3))
+        # Individual band dashed curves when both bands are active (stable slots)
+        both_f = f1_active and f2_active
+        c.create_line(pts_f1, fill="#3472a8", width=1.4, dash=(3, 3), state="normal" if both_f else "hidden")
+        c.create_line(pts_f2, fill="#b06522", width=1.4, dash=(3, 3), state="normal" if both_f else "hidden")
 
         # Bold combined EQ curve
         c.create_line(pts_sum, fill="#74c0fc" if not byp else COL_DIM, width=2.8)
@@ -1230,32 +1227,36 @@ class zynthian_widget_calf_sidechain_compressor(_ui_synths_common.SynthsWidgetBa
         f2_x = hz_to_x(f2_hz)
         f2_y = db_to_y(g2_db if f2_type in GAIN_FILTER_TYPES else 0.0)
 
-        # Vertical frequency stalks to 0 dB line
-        if f1_active:
-            c.create_line(f1_x, gy0, f1_x, gy1, fill="#244361", dash=(2, 3))
-        if f2_active:
-            c.create_line(f2_x, gy0, f2_x, gy1, fill="#54381e", dash=(2, 3))
+        # Vertical frequency stalks to 0 dB line (stable slots)
+        c.create_line(f1_x, gy0, f1_x, gy1, fill="#244361", dash=(2, 3), state="normal" if f1_active else "hidden")
+        c.create_line(f2_x, gy0, f2_x, gy1, fill="#54381e", dash=(2, 3), state="normal" if f2_active else "hidden")
 
-        # Draw Node 1 (Blue)
-        if f1_active:
-            c.create_oval(f1_x - 11, f1_y - 11, f1_x + 11, f1_y + 11, fill=COL_F1, outline="#ffffff", width=2)
-            c.create_text(f1_x, f1_y, text="1", fill="#0d0e12", font=self._font(self._fs(0.78), bold=True))
-        else:
-            c.create_oval(f1_x - 9, f1_y - 9, f1_x + 9, f1_y + 9, fill=COL_PANEL, outline="#4a6580", width=1.8, dash=(2, 2))
-            c.create_text(f1_x, f1_y, text="1", fill="#6b8aab", font=self._font(self._fs(0.72), bold=True))
+        # Draw Node 1 (Blue) — stable oval slot
+        r1 = 11 if f1_active else 9
+        c.create_oval(f1_x - r1, f1_y - r1, f1_x + r1, f1_y + r1,
+                      fill=COL_F1 if f1_active else COL_PANEL,
+                      outline="#ffffff" if f1_active else "#4a6580",
+                      width=2 if f1_active else 1.8,
+                      dash=() if f1_active else (2, 2))
+        c.create_text(f1_x, f1_y, text="1",
+                      fill="#0d0e12" if f1_active else "#6b8aab",
+                      font=self._font(self._fs(0.78 if f1_active else 0.72), bold=True))
 
-        # Draw Node 2 (Orange)
-        if f2_active:
-            c.create_oval(f2_x - 11, f2_y - 11, f2_x + 11, f2_y + 11, fill=COL_F2, outline="#ffffff", width=2)
-            c.create_text(f2_x, f2_y, text="2", fill="#0d0e12", font=self._font(self._fs(0.78), bold=True))
-        else:
-            c.create_oval(f2_x - 9, f2_y - 9, f2_x + 9, f2_y + 9, fill=COL_PANEL, outline="#7d5634", width=1.8, dash=(2, 2))
-            c.create_text(f2_x, f2_y, text="2", fill="#a6774d", font=self._font(self._fs(0.72), bold=True))
+        # Draw Node 2 (Orange) — stable oval slot
+        r2 = 11 if f2_active else 9
+        c.create_oval(f2_x - r2, f2_y - r2, f2_x + r2, f2_y + r2,
+                      fill=COL_F2 if f2_active else COL_PANEL,
+                      outline="#ffffff" if f2_active else "#7d5634",
+                      width=2 if f2_active else 1.8,
+                      dash=() if f2_active else (2, 2))
+        c.create_text(f2_x, f2_y, text="2",
+                      fill="#0d0e12" if f2_active else "#a6774d",
+                      font=self._font(self._fs(0.78 if f2_active else 0.72), bold=True))
 
-        if not f1_active and not f2_active:
-            hint = "Wideband (EQ bypassed) — tap ◀ / ▶ above to enable S/C filters"
-            c.create_text((gx0 + gx1) / 2.0, gy0 + 18, text=hint, fill=COL_DIM,
-                          font=self._fit_font(hint, gw - 16, self._fs(0.76), bold=False))
+        hint = "Wideband (EQ bypassed) — tap ◀ / ▶ above to enable S/C filters"
+        c.create_text((gx0 + gx1) / 2.0, gy0 + 18, text=hint, fill=COL_DIM,
+                      font=self._fit_font(hint, gw - 16, self._fs(0.76), bold=False),
+                      state="normal" if (not f1_active and not f2_active) else "hidden")
 
         self.hitboxes.append((pad, py0, w - pad, vy1, "eq_dual", {
             "gx0": gx0, "gx1": gx1, "gy0": gy0, "gy1": gy1,

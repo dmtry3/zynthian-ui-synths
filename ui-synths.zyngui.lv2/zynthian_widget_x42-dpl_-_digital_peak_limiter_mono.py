@@ -574,12 +574,14 @@ class zynthian_widget_x42_dpl_mono(_ui_synths_common.SynthsWidgetBase):
             op_out = min(ceil_db, ceil_db + self._level_db)
             ox, oy = in_to_x(op_in), out_to_y(op_out)
             dot_col = COL_CLIP if self._level_db > 0.1 else COL_LIVE
-            c.create_oval(ox - 5, oy - 5, ox + 5, oy + 5, fill=dot_col, outline="#ffffff", width=1.5)
+            c.create_oval(ox - 5, oy - 5, ox + 5, oy + 5, fill=dot_col, outline="#ffffff", width=1.5, state="normal")
         elif sim_active:
             sim_in = -6.0 + 7.5 * math.sin(now * 4.2)
             sim_out, _ = dpl_transfer_db(sim_in, ig, ceil_db)
             ox, oy = in_to_x(sim_in), out_to_y(sim_out)
-            c.create_oval(ox - 4, oy - 4, ox + 4, oy + 4, fill=COL_SIM, outline="#111217", width=1)
+            c.create_oval(ox - 4, oy - 4, ox + 4, oy + 4, fill=COL_SIM, outline="#111217", width=1, state="normal")
+        else:
+            c.create_oval(px1, py1, px1 + 1, py1 + 1, fill=COL_LIVE, outline="#ffffff", width=1.5, state="hidden")
 
         knee_in = max(-24.0, min(12.0, ceil_db - ig))
         kx = in_to_x(knee_in)
@@ -624,13 +626,15 @@ class zynthian_widget_x42_dpl_mono(_ui_synths_common.SynthsWidgetBase):
             disp_gr = max(-20.0, sgr)
             disp_lvl = -disp_gr if disp_gr < 0.0 else -3.0
 
-        if disp_lvl > -9.9:
-            ly = lvl_to_y(disp_lvl)
-            lcol = COL_CLIP if disp_lvl > 0.05 else COL_LIVE
-            c.create_rectangle(p1 + 1, ly, p2 - 1, my2 - 1, fill=lcol, outline="")
-        if self._level_peak_db > -9.8:
-            py_pk = lvl_to_y(self._level_peak_db)
-            c.create_line(p1 + 1, py_pk, p2 - 1, py_pk, fill="#ffffff", width=2)
+        lvl_on = disp_lvl > -9.9
+        ly = lvl_to_y(disp_lvl) if lvl_on else my2 - 1
+        lcol = COL_CLIP if disp_lvl > 0.05 else COL_LIVE
+        c.create_rectangle(p1 + 1, ly, p2 - 1, my2 - 1, fill=lcol, outline="",
+                           state="normal" if lvl_on else "hidden")
+        pk_on = self._level_peak_db > -9.8
+        py_pk = lvl_to_y(self._level_peak_db) if pk_on else my2 - 1
+        c.create_line(p1 + 1, py_pk, p2 - 1, py_pk, fill="#ffffff", width=2,
+                      state="normal" if pk_on else "hidden")
         c.create_text((p1 + p2) / 2, y2 - 11,
                       text=f"{disp_lvl:+.1f}" if disp_lvl > -9.8 else "-∞",
                       fill=COL_CLIP if disp_lvl > 0.1 else COL_TEXT,
@@ -640,14 +644,16 @@ class zynthian_widget_x42_dpl_mono(_ui_synths_common.SynthsWidgetBase):
         g2 = x2 - mpad
         c.create_rectangle(g1, my1, g2, my2, fill=COL_TRACK, outline=COL_BORDER, width=1)
         gr_n = max(0.0, min(1.0, -disp_gr / 20.0))
-        if gr_n > 0.005:
-            gy_bot = my1 + gr_n * mh
-            gcol = COL_CLIP if disp_gr < -6.0 else COL_GR
-            c.create_rectangle(g1 + 1, my1 + 1, g2 - 1, gy_bot, fill=gcol, outline="")
+        gr_on = gr_n > 0.005
+        gy_bot = my1 + gr_n * mh if gr_on else my1 + 1
+        gcol = COL_CLIP if disp_gr < -6.0 else COL_GR
+        c.create_rectangle(g1 + 1, my1 + 1, g2 - 1, gy_bot, fill=gcol, outline="",
+                           state="normal" if gr_on else "hidden")
         gr_pk_n = max(0.0, min(1.0, -self._gr_peak_db / 20.0))
-        if gr_pk_n > 0.01:
-            gy_pk = my1 + gr_pk_n * mh
-            c.create_line(g1 + 1, gy_pk, g2 - 1, gy_pk, fill="#ffffff", width=2)
+        gr_pk_on = gr_pk_n > 0.01
+        gy_pk = my1 + gr_pk_n * mh if gr_pk_on else my1 + 1
+        c.create_line(g1 + 1, gy_pk, g2 - 1, gy_pk, fill="#ffffff", width=2,
+                      state="normal" if gr_pk_on else "hidden")
         c.create_text((g1 + g2) / 2, y2 - 11,
                       text=f"{disp_gr:.1f}" if disp_gr < -0.05 else "0.0",
                       fill=COL_LIMIT if disp_gr < -0.1 else COL_TEXT,

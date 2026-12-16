@@ -153,6 +153,8 @@ class zynthian_widget_calf_stereo_tools(_ui_synths_common.SynthsWidgetBase):
         return self._ctrl_index.get(_norm_key(sym)) if self.processor else None
 
     def get_monitors(self):
+        if self.active_tab in ("M/S", "Matrix"):
+            return
         try:
             if self.processor and getattr(self.processor, "engine", None):
                 fn = getattr(self.processor.engine, "get_monitors_dict", None)
@@ -448,10 +450,11 @@ class zynthian_widget_calf_stereo_tools(_ui_synths_common.SynthsWidgetBase):
         fx = tx0 + n * (tx1 - tx0)
         if bipolar:
             mx = (tx0 + tx1) / 2
-            c.create_rectangle(min(mx, fx), by0, max(mx, fx), by1, fill=accent, outline="")
+            c.create_rectangle(min(mx, fx), by0, max(mx, fx), by1, fill=accent, outline="", state="normal")
             c.create_line(mx, by0 - 1, mx, by1 + 1, fill=COL_TEXT, width=1)
-        elif fx > tx0 + 1:
-            c.create_rectangle(tx0, by0, fx, by1, fill=accent, outline="")
+        else:
+            c.create_rectangle(tx0, by0, max(tx0, fx), by1, fill=accent, outline="",
+                               state="normal" if fx > tx0 + 1 else "hidden")
         c.create_line(fx, by0, fx, by1, fill="#ffffff", width=2)
         self.hitboxes.append((x0, y0, x1, y1, "hfader", {"key": key, "tx0": tx0, "tx1": tx1}))
 
@@ -520,9 +523,10 @@ class zynthian_widget_calf_stereo_tools(_ui_synths_common.SynthsWidgetBase):
             ):
                 bx1 = bx0 + 14
                 c.create_rectangle(bx0, gy0, bx1, gy1, fill="#121318", outline=COL_BORDER)
-                if lvl > 0.01:
-                    bh = min(1.0, lvl) * gh
-                    c.create_rectangle(bx0 + 1, gy1 - bh, bx1 - 1, gy1, fill=COL_CLIP if clip else accent, outline="")
+                active = lvl > 0.01
+                bh = min(1.0, lvl) * gh if active else 0.0
+                c.create_rectangle(bx0 + 1, gy1 - bh, bx1 - 1, gy1, fill=COL_CLIP if clip else accent, outline="",
+                                   state="normal" if active else "hidden")
                 c.create_text((bx0 + bx1) / 2, gy1 + 8, text=side, fill=COL_CLIP if clip else COL_DIM,
                               font=self._font(self._fs(0.68), bold=True))
 
@@ -575,7 +579,9 @@ class zynthian_widget_calf_stereo_tools(_ui_synths_common.SynthsWidgetBase):
                     mid_v = abs(lv + rv) * 0.7071
                     lissa.extend([cx + side_v * rad * 0.92, cy - mid_v * rad * 0.92])
                 tr_col = COL_LIVE if corr >= 0.2 else (COL_WARN if corr >= -0.2 else COL_CLIP)
-                c.create_line(lissa, fill=tr_col, width=2.0)
+                c.create_line(lissa, fill=tr_col, width=2.0, state="normal")
+            else:
+                c.create_line(cx, cy, cx, cy, fill=COL_LIVE, width=2.0, state="hidden")
 
             hx = gx0 + self._norm(self._get_zctrl("stereo_base"), "stereo_base") * gw
             hy = gy1 - self._norm(self._get_zctrl("stereo_phase"), "stereo_phase") * gh
@@ -690,9 +696,11 @@ class zynthian_widget_calf_stereo_tools(_ui_synths_common.SynthsWidgetBase):
             ]
             for bx0, lvl, fill_c, out_c, lbl, clip in bars:
                 c.create_rectangle(bx0, gy0, bx0 + bar_w, gy1, fill="#13151b", outline=COL_GRID)
-                if lvl > 0.01:
-                    c.create_rectangle(bx0, gy1 - min(1.0, lvl) * gh, bx0 + bar_w, gy1,
-                                       fill=COL_CLIP if clip else (fill_c if not byp else "#262833"), outline=out_c)
+                active = lvl > 0.01
+                bh = min(1.0, lvl) * gh if active else 0.0
+                c.create_rectangle(bx0, gy1 - bh, bx0 + bar_w, gy1,
+                                   fill=COL_CLIP if clip else (fill_c if not byp else "#262833"), outline=out_c,
+                                   state="normal" if active else "hidden")
                 c.create_text(bx0 + bar_w / 2, gy1 - 10, text=lbl, fill=COL_TEXT,
                               font=self._font(self._fs(0.72), bold=True))
 

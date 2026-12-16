@@ -135,6 +135,8 @@ class zynthian_widget_calf_tape_simulator(_ui_synths_common.SynthsWidgetBase):
         return self._ctrl_index.get(_norm_key(sym)) if self.processor else None
 
     def get_monitors(self):
+        if self.active_tab == "Filter":
+            return
         try:
             if self.processor and getattr(self.processor, "engine", None):
                 fn = getattr(self.processor.engine, "get_monitors_dict", None)
@@ -391,8 +393,8 @@ class zynthian_widget_calf_tape_simulator(_ui_synths_common.SynthsWidgetBase):
                       font=self._fit_font(val_txt, avail * 0.50, self._fs(0.86), bold=True))
         c.create_rectangle(tx0, by0, tx1, by1, fill=COL_TRACK, outline="")
         fx = tx0 + n * (tx1 - tx0)
-        if fx > tx0 + 1:
-            c.create_rectangle(tx0, by0, fx, by1, fill=accent, outline="")
+        c.create_rectangle(tx0, by0, max(tx0, fx), by1, fill=accent, outline="",
+                           state="normal" if fx > tx0 + 1 else "hidden")
         c.create_line(fx, by0, fx, by1, fill="#ffffff", width=2)
         self.hitboxes.append((x0, y0, x1, y1, "hfader", {"key": key, "tx0": tx0, "tx1": tx1}))
 
@@ -420,9 +422,10 @@ class zynthian_widget_calf_tape_simulator(_ui_synths_common.SynthsWidgetBase):
                                         (self._out_l, "#ff922b"), (self._out_r, "#ff922b"))):
             bx0 = mx0 + 5 + i * (col_w + 2) + (4 if i >= 2 else 0)
             c.create_rectangle(bx0, top, bx0 + col_w, bot, fill="#121318", outline="")
-            if lvl > 0.01:
-                bh = min(1.0, lvl) * mh
-                c.create_rectangle(bx0, bot - bh, bx0 + col_w, bot, fill=col, outline="")
+            active = lvl > 0.01
+            bh = min(1.0, lvl) * mh if active else 0.0
+            c.create_rectangle(bx0, bot - bh, bx0 + col_w, bot, fill=col, outline="",
+                               state="normal" if active else "hidden")
         led_y = my1 - 10
         c.create_oval(mx0 + mw * 0.27 - 4, led_y - 4, mx0 + mw * 0.27 + 4, led_y + 4,
                       fill=COL_CLIP if self._clip_in else "#2d303e", outline="")
@@ -568,8 +571,10 @@ class zynthian_widget_calf_tape_simulator(_ui_synths_common.SynthsWidgetBase):
                 (mx + bar_w + 20,     self._out_r, accent,    "Out R"),
             ):
                 c.create_rectangle(bx0, gy0, bx0 + bar_w, gy1, fill="#13151b", outline=COL_GRID)
-                if lvl > 0.01:
-                    c.create_rectangle(bx0 + 1, gy1 - min(1.0, lvl) * gh, bx0 + bar_w - 1, gy1, fill=col, outline="")
+                active = lvl > 0.01
+                bh = min(1.0, lvl) * gh if active else 0.0
+                c.create_rectangle(bx0 + 1, gy1 - bh, bx0 + bar_w - 1, gy1, fill=col, outline="",
+                                   state="normal" if active else "hidden")
                 c.create_text(bx0 + bar_w / 2, gy1 - 10, text=lbl, fill=COL_TEXT, font=self._font(self._fs(0.72), bold=True))
 
             hx = gx0 + self._norm(self._get_zctrl("level_in"), "level_in") * gw

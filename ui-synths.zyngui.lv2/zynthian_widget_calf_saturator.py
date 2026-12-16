@@ -132,9 +132,14 @@ class zynthian_widget_calf_saturator(_ui_synths_common.SynthsWidgetBase):
         self._ctrl_index = idx
 
     def _get_zctrl(self, sym):
-        return self._ctrl_index.get(_norm_key(sym)) if self.processor else None
+        if not self.processor:
+            return None
+        z = self._ctrl_index.get(sym)
+        return z if z is not None else self._ctrl_index.get(_norm_key(sym))
 
     def get_monitors(self):
+        if self.active_tab == "Pre/Post":
+            return
         try:
             if self.processor and getattr(self.processor, "engine", None):
                 fn = getattr(self.processor.engine, "get_monitors_dict", None)
@@ -387,10 +392,11 @@ class zynthian_widget_calf_saturator(_ui_synths_common.SynthsWidgetBase):
         fx = tx0 + n * (tx1 - tx0)
         if bipolar:
             mx = (tx0 + tx1) / 2
-            c.create_rectangle(min(mx, fx), by0, max(mx, fx), by1, fill=accent, outline="")
+            c.create_rectangle(min(mx, fx), by0, max(mx, fx), by1, fill=accent, outline="", state="normal")
             c.create_line(mx, by0 - 1, mx, by1 + 1, fill=COL_TEXT, width=1)
-        elif fx > tx0 + 1:
-            c.create_rectangle(tx0, by0, fx, by1, fill=accent, outline="")
+        else:
+            c.create_rectangle(tx0, by0, max(tx0, fx), by1, fill=accent, outline="",
+                               state="normal" if fx > tx0 + 1 else "hidden")
         c.create_line(fx, by0, fx, by1, fill="#ffffff", width=2)
         self.hitboxes.append((x0, y0, x1, y1, "hfader", {"key": key, "tx0": tx0, "tx1": tx1}))
 
@@ -413,9 +419,10 @@ class zynthian_widget_calf_saturator(_ui_synths_common.SynthsWidgetBase):
             gap_x = 4 if i >= 2 else 0
             bx0 = mx0 + 5 + i * (col_w + 2) + gap_x
             c.create_rectangle(bx0, top, bx0 + col_w, bot, fill="#121318", outline="")
-            if lvl > 0.01:
-                bh = min(1.0, lvl) * mh
-                c.create_rectangle(bx0, bot - bh, bx0 + col_w, bot, fill=col, outline="")
+            active = lvl > 0.01
+            bh = min(1.0, lvl) * mh if active else 0.0
+            c.create_rectangle(bx0, bot - bh, bx0 + col_w, bot, fill=col, outline="",
+                               state="normal" if active else "hidden")
         # Clip LEDs
         led_y = my1 - 10
         c.create_oval(mx0 + mw * 0.27 - 4, led_y - 4, mx0 + mw * 0.27 + 4, led_y + 4,
@@ -485,14 +492,14 @@ class zynthian_widget_calf_saturator(_ui_synths_common.SynthsWidgetBase):
             c.create_line(gx0, gy1, gx1, gy0, fill="#3b3f52", dash=(3, 4))
 
             pts = []
-            for i in range(65):
-                t = i / 64.0
+            for i in range(41):
+                t = i / 40.0
                 x_in = t * 2.0 - 1.0
                 y_out = x_in if byp else _eval_sat(x_in, drv, asym, mix_n)
                 pts.extend([gx0 + t * gw, mid_y - y_out * (gh * 0.46)])
             c.create_line(pts, fill=accent if not byp else COL_DIM, width=2.8)
 
-            # Live / Animated saturation excitation dot along transfer curve
+            # Live / Animated saturation excitation dot along transfer curve (stable slot, no full-graph crosshairs)
             if is_live:
                 exc = max(self._in_l, self._in_r)
                 sign = 1.0 if math.sin(now * 16.0) >= 0 else -1.0
@@ -506,10 +513,10 @@ class zynthian_widget_calf_saturator(_ui_synths_common.SynthsWidgetBase):
                 ex_out = ex_in if byp else _eval_sat(ex_in, drv, asym, mix_n)
                 ex_px = gx0 + ((ex_in + 1.0) * 0.5) * gw
                 ex_py = mid_y - ex_out * (gh * 0.46)
-                c.create_line(ex_px, gy0, ex_px, gy1, fill="#4d3b2b", dash=(2, 3))
-                c.create_line(gx0, ex_py, gx1, ex_py, fill="#4d3b2b", dash=(2, 3))
                 dot_col = "#ff6b6b" if abs(ex_out) > 0.85 else "#ffd43b"
-                c.create_oval(ex_px - 6, ex_py - 6, ex_px + 6, ex_py + 6, fill=dot_col, outline="#ffffff", width=1.6)
+                c.create_oval(ex_px - 6, ex_py - 6, ex_px + 6, ex_py + 6, fill=dot_col, outline="#ffffff", width=1.6, state="normal")
+            else:
+                c.create_oval(mid_x - 6, mid_y - 6, mid_x + 6, mid_y + 6, fill="#ffd43b", outline="#ffffff", width=1.6, state="hidden")
 
             hx = gx0 + drv_n * gw
             hy = gy1 - bld_n * gh

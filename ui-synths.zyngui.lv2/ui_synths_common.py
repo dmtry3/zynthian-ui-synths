@@ -115,6 +115,10 @@ def reset_zctrl(z):
 
 
 def _flatten(values):
+    if len(values) == 1 and isinstance(values[0], (tuple, list)):
+        values = values[0]
+    if all(not isinstance(v, (tuple, list)) for v in values):
+        return tuple(values)
     result = []
     for value in values:
         if isinstance(value, (tuple, list)):
@@ -139,7 +143,7 @@ class RetainedCanvas(tkinter.Canvas):
         self._counts = {}
         self._used = set()
         self._order = []
-        self._last_order = []
+        self._z_order = []
         self._header_scale = None
 
     def begin_frame(self, header_scale=None):
@@ -170,6 +174,7 @@ class RetainedCanvas(tkinter.Canvas):
             item = super()._create(kind, coords, options)
             slot = [item, coords, options, False]
             self._pool[key] = slot
+            self._z_order.append(item)
         else:
             item, old_coords, old_options, hidden = slot
             if old_coords != coords:
@@ -190,10 +195,22 @@ class RetainedCanvas(tkinter.Canvas):
             if key not in self._used and not slot[3]:
                 super().itemconfigure(slot[0], state="hidden")
                 slot[3] = True
-        if self._order != self._last_order:
-            for item in self._order:
+        it = iter(self._z_order)
+        if not all(item in it for item in self._order):
+            pos = {item: i for i, item in enumerate(self._z_order)}
+            last_p = -1
+            mismatch = len(self._order)
+            for idx, item in enumerate(self._order):
+                p = pos.get(item, -1)
+                if p <= last_p:
+                    mismatch = idx
+                    break
+                last_p = p
+            tail = self._order[mismatch:]
+            for item in tail:
                 super().tag_raise(item)
-            self._last_order = self._order[:]
+            tail_set = set(tail)
+            self._z_order = [x for x in self._z_order if x not in tail_set] + tail
 
 
 class SynthsWidgetBase(zynthian_widget_base.zynthian_widget_base):
@@ -264,6 +281,15 @@ class SynthsWidgetBase(zynthian_widget_base.zynthian_widget_base):
                 return on_press(self, event, *args, **kwargs)
             cls._on_press = wrapped_press
 
+        get_mon = cls.__dict__.get("get_monitors")
+        if get_mon:
+            @wraps(get_mon)
+            def throttled_get_monitors(self):
+                if time.monotonic() < self._next_refresh:
+                    return
+                return get_mon(self)
+            cls.get_monitors = throttled_get_monitors
+
         refresh = cls.__dict__.get("refresh_gui")
         if refresh:
             @wraps(refresh)
@@ -286,6 +312,12 @@ class SynthsWidgetBase(zynthian_widget_base.zynthian_widget_base):
         self._base_pal = build_palette(zynthian_gui_config)
         self._font_cache = {}
         self._tk_font_cache = {}
+        self._fit_font_cache = {}
+
+    def get_monitors(self):
+        if time.monotonic() < self._next_refresh:
+            return
+        super().get_monitors()
 
     def _draw_all_pages_btn(self, canvas, rect):
         ax0, ay0, ax1, ay1 = rect
@@ -339,6 +371,10 @@ class SynthsWidgetBase(zynthian_widget_base.zynthian_widget_base):
         txt = str(text)
         if not txt or max_w <= 0:
             return (fam, s, "bold") if bold else (fam, s)
+        ck = (txt, int(max_w), s, bool(bold), min_size)
+        cached = self._fit_font_cache.get(ck)
+        if cached is not None:
+            return cached
         while s > min_size:
             k = (s, bold)
             tf = self._tk_font_cache.get(k)
@@ -354,7 +390,11 @@ class SynthsWidgetBase(zynthian_widget_base.zynthian_widget_base):
         key = (s, bold)
         if key not in self._font_cache:
             self._font_cache[key] = (fam, s, "bold") if bold else (fam, s)
-        return self._font_cache[key]
+        res = self._font_cache[key]
+        if len(self._fit_font_cache) >= 512:
+            self._fit_font_cache.clear()
+        self._fit_font_cache[ck] = res
+        return res
 
     @staticmethod
     def _reset_zctrl(z):
