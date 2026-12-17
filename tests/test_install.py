@@ -117,35 +117,29 @@ class InstallTests(unittest.TestCase):
                 installer.main(["install", "--zynthian-dir", tmp])
             self.assertFalse((Path(tmp) / "zynthian-plugins").exists())
 
-    def test_patch_application_is_disabled_at_both_entrypoints(self):
-        for script, option in [("install.sh", "--with-patches"), ("patches/apply_patches.sh", "--apply")]:
-            result = subprocess.run(["bash", str(ROOT / script), option], capture_output=True, text=True)
-            self.assertEqual(result.returncode, 2)
-            self.assertIn("disabled", result.stderr)
-        self.assertEqual(len(list((ROOT / "patches").glob("*.patch"))), 1)
+    def test_package_contains_only_lv2_widgets_without_patches_or_standalone_engines(self):
+        self.assertFalse((ROOT / "patches").exists())
+        self.assertFalse((ROOT / "legacy").exists())
+        self.assertFalse((ROOT / "native").exists())
+        self.assertEqual(list(ROOT.rglob("*zynaddsubfx*")), [])
 
-    def test_patch_helper_is_read_only_by_default_and_can_revert(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            directory = Path(tmp)
-            subprocess.run(["git", "init", "-q", tmp], check=True)
-            target = directory / "zyngine/zynthian_engine_zynaddsubfx.py"
-            target.parent.mkdir()
-            # Use a pristine source excerpt matching archived patch #3.
-            checkout = os.environ.get("TOMITA_UI_DIR")
-            if not checkout:
-                self.skipTest("TOMITA_UI_DIR not set for archived-patch rollback check")
-            source = Path(checkout) / "zyngine/zynthian_engine_zynaddsubfx.py"
-            target.write_bytes(source.read_bytes())
-            archived = ROOT / "patches/03-zynaddsubfx-custom-widget.patch"
-            subprocess.run(["git", "-C", tmp, "apply", str(archived)], check=True)
-            applied = target.read_bytes()
-            env = dict(os.environ, ZYNTHIAN_UI_DIR=tmp)
-            helper = ["bash", str(ROOT / "patches/apply_patches.sh"), "--local"]
-            subprocess.run(helper, env=env, check=True, capture_output=True)
-            self.assertEqual(target.read_bytes(), applied)
-            subprocess.run(helper + ["--revert"], env=env, check=True, capture_output=True)
-            self.assertEqual(target.read_bytes(), source.read_bytes())
-            self.assertTrue(archived.is_file())
+    def test_catalog_package_metadata_matches_bundle(self):
+        info_path = ROOT / "package" / "info.yml"
+        script_path = ROOT / "package" / "UI Synths.sh"
+        info_text = info_path.read_text()
+        self.assertNotIn("DRAFT", info_text)
+        bundle_size = sum(
+            p.stat().st_size
+            for p in (ROOT / installer.BUNDLE).rglob("*")
+            if p.is_file() and "__pycache__" not in p.parts
+        )
+        self.assertIn(f'size: "{bundle_size}"', info_text)
+        self.assertIn(f'content: "zynthian-plugins/lv2-widgets/{installer.BUNDLE}"', info_text)
+        self.assertTrue((ROOT / "package" / "Art" / "zui_control_widget_surge_xt.png").is_file())
+        script_text = script_path.read_text()
+        self.assertIn('PACKAGE_TYPE="lv2_widget"', script_text)
+        self.assertIn(f'BUNDLE="{installer.BUNDLE}"', script_text)
+        self.assertTrue(os.access(script_path, os.X_OK))
 
 
 if __name__ == "__main__":

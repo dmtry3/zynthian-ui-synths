@@ -13,8 +13,8 @@
 | ![Surge XT](screenshots/surge_xt.png) | ![Dexed](screenshots/dexed.png) |
 | **RipplerX** | **Calf Multi Chorus** |
 | ![RipplerX](screenshots/ripplerx.png) | ![Calf Multi Chorus](screenshots/calf_multi_chorus.png) |
-| **Dragonfly Hall Reverb** | **Подсветка в меню** |
-| ![Dragonfly Hall Reverb](screenshots/dragonfly_hall_reverb.png) | ![Подсветка в меню](screenshots/menu_highlight_patch.png) |
+| **Dragonfly Hall Reverb** | |
+| ![Dragonfly Hall Reverb](screenshots/dragonfly_hall_reverb.png) | |
 
 ---
 
@@ -110,30 +110,12 @@ curl -fsSL https://raw.githubusercontent.com/dmtry3/zynthian-ui-synths/main/inst
 встроенные виджеты Zynthian. Элементы Canvas используются повторно; в Tk
 отправляются только изменившиеся координаты и свойства.
 
-## Архив патчей и ZynAddSubFX
+## Миграция старых копий
 
-**Все три патча в `patches/` отключены, их файлы сохранены.**
-`--with-patches` и `patches/apply_patches.sh --apply` завершаются без изменений.
-Скрипт патчей по умолчанию выполняет только проверку:
-
-```bash
-./install.sh --check-patches
-./install.sh --revert-patches
-# Также поддерживаются --local и явный SSH-хост.
-```
-
-Откат выполняется только для патча, обратное применение которого прошло проверку.
-Сброса checkout UI и отката патчей других проектов нет. Установка и удаление
-виджетов не применяют и не откатывают патчи UI.
-
-Виджет встроенного движка ZynAddSubFX сохранён в [`legacy/`](legacy/), но не
-устанавливается: его прежнее подключение требовало патча UI. Он не подходит
-для отдельного LV2-плагина ZynAddSubFX. Старые копии в `widgets_user` остаются
-на месте; LV2-загрузчик Tomita их не использует.
-
-При миграции известные старые бандлы проверяются по SHA-256 и сохраняются в
-`/zynthian/config/ui-synths-backups/`. Изменённые копии останавливают установку.
-Резервные копии остаются после удаления нового бандла.
+Пакет содержит только LV2-виджеты (`ui-synths.zyngui.lv2`) и не требует патчей
+`zynthian-ui`. При миграции известные старые бандлы проверяются по SHA-256 и
+сохраняются в `/zynthian/config/ui-synths-backups/`. Изменённые копии останавливают
+установку. Резервные копии остаются после удаления нового бандла.
 
 ## Разработка и проверка
 

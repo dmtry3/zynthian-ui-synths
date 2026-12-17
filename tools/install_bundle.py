@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Install the complete UI Synths widget extension bundle, without UI patches."""
+"""Install the complete UI Synths LV2 widget extension bundle."""
 
 import argparse
 import ast

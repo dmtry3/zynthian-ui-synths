@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Transport the bundle installer over SSH; never install or apply UI patches."""
+"""Transport the LV2 widget bundle installer over SSH."""
 
 import argparse
 from pathlib import Path

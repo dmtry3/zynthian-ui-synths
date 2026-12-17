@@ -1,8 +1,9 @@
 # UI Synths — Tomita widget bundle
 
 Case B of zynthian-lv2-plugin: touch workstation widgets for existing LV2 plugins.
-The name, DSP, plugin URIs and controller symbols remain unchanged. This migration
-was requested on 2026-12-01; UI patches remain disabled and archived in `patches/`.
+The name, DSP, plugin URIs and controller symbols remain unchanged. All 32 LV2 widgets
+work with Tomita's `zyngui:widget` loader without any UI patches or standalone-engine
+widgets.
 
 ## Identity and delivery
 
@@ -15,8 +16,8 @@ was requested on 2026-12-01; UI patches remain disabled and archived in `patches
 - Source metadata: `widgets.json`; run `tools/update_metadata.py` after edits.
 - Install to `zynthian-plugins/lv2-widgets`; update `lv2.stamp`; no service restart
   or engine database rebuild by default. Local, SSH and curl modes remain.
-- Legacy native-engine ZynAddSubFX is retained in `legacy/` and excluded from
-  installation. It is not the ZynAddSubFX LV2 plugin.
+- Standalone non-LV2 engines (such as native ZynAddSubFX) are out of scope for this
+  LV2 widget package and are not included.
 
 ## Data, controls and interaction
 
@@ -57,7 +58,7 @@ Layout changes may allocate additional slots once. x42 widgets redraw at most
 once per refresh. Surge's factory-FXP fallback runs only when attached/shown for
 a changed preset; it does not scan or read preset files in `refresh_gui()`.
 
-## Legacy migration and patches
+## Legacy migration
 
 The instrument already has 32 generated `<symbol>-zyngui.lv2` wrappers with the
 old code. `legacy-widgets.json` records the exact Python and manifest hashes of
@@ -66,11 +67,7 @@ then preserves matching old bundles under `config/ui-synths-backups/`, outside
 LV2_PATH. Modified wrappers cause an explicit stop; they are never overwritten.
 A failed replacement restores the prior bundle and any migrated wrappers.
 Uninstall removes only `ui-synths.zyngui.lv2`; backups remain available.
-
-Patches are archived unchanged. Both entrypoints reject application. The patch
-helper defaults to inspection and permits explicit reverse application only when
-the patch matches. Widget installation/uninstallation never changes the UI repo.
-The three archived patches were checked as inactive on the instrument.
+No `zynthian-ui` patches are included or applied.
 
 ## Available plugins
 

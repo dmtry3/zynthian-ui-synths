@@ -13,8 +13,8 @@ Custom touch-first workstation widgets for **Zynthian** (V5 800×480 & touchscre
 | ![Surge XT](screenshots/surge_xt.png) | ![Dexed](screenshots/dexed.png) |
 | **RipplerX** | **Calf Multi Chorus** |
 | ![RipplerX](screenshots/ripplerx.png) | ![Calf Multi Chorus](screenshots/calf_multi_chorus.png) |
-| **Dragonfly Hall Reverb** | **Archived menu patch (disabled)** |
-| ![Dragonfly Hall Reverb](screenshots/dragonfly_hall_reverb.png) | ![Menu Highlight](screenshots/menu_highlight_patch.png) |
+| **Dragonfly Hall Reverb** | |
+| ![Dragonfly Hall Reverb](screenshots/dragonfly_hall_reverb.png) | |
 
 ---
 
@@ -109,30 +109,12 @@ adding pages. All plugin controllers remain available to the widget. Standard
 filter, envelope and drawbar pages keep Zynthian's built-in widgets. Canvas items
 are retained between frames; only changed coordinates and options are sent to Tk.
 
-## Archived patches and ZynAddSubFX
+## Legacy migration
 
-**All three patches in `patches/` are disabled and their files are retained.**
-`--with-patches` and `patches/apply_patches.sh --apply` exit without making changes.
-The patch helper defaults to a read-only check:
-
-```bash
-./install.sh --check-patches
-./install.sh --revert-patches
-# The helper also supports --local and an explicit SSH host.
-```
-
-Rollback only reverses an archived patch when its reverse check succeeds. It does
-not reset the UI checkout or revert patches from other projects. Installing or
-uninstalling widgets does not apply or revert any UI patch.
-
-ZynAddSubFX's native-engine widget is preserved in [`legacy/`](legacy/), but is not
-installed: its old integration required a UI patch. It is not interchangeable
-with the separate ZynAddSubFX LV2 plugin. Old `widgets_user` copies are left intact;
-Tomita's LV2 resolver does not use them.
-
-Known old per-widget bundles are verified by SHA-256 and preserved in
-`/zynthian/config/ui-synths-backups/` during migration. Modified copies stop the
-installation. Backups are retained after uninstall.
+This package contains only LV2 plugin widgets (`ui-synths.zyngui.lv2`) and requires no
+patches to `zynthian-ui`. Known old per-widget bundles are verified by SHA-256 and
+preserved in `/zynthian/config/ui-synths-backups/` during migration. Modified copies
+stop the installation. Backups are retained after uninstall.
 
 ## Development and validation
 

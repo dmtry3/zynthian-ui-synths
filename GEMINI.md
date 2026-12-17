@@ -1,8 +1,8 @@
-> Актуализация 2026-12-01: сначала следовать SPEC.md и требованиям Tomita
-> zynthian-lv2-plugin. Исходники LV2-виджетов находятся в ui-synths.zyngui.lv2/.
-> Установка — полный бандл в zynthian-plugins/lv2-widgets, без патчей UI.
-> Старые указания ниже про widgets_user, приоритет оболочки и удаление
-> filter/envelope обозначений отменены. ZynAddSubFX сохранён в legacy/.
+> Актуализация 2026-12-17: сначала следовать SPEC.md и требованиям Tomita
+> zynthian-lv2-plugin. Исходники 32 LV2-виджетов находятся в ui-synths.zyngui.lv2/.
+> Установка — полный бандл в zynthian-plugins/lv2-widgets, без патчей UI и без
+> виджетов для standalone-движков (ZynAddSubFX удалён из пакета по требованию
+> мейнтейнера Zynthian).
 
 # Требования и стандарты к виджетам (`zynthian-ui-synths`)
 
@@ -56,9 +56,9 @@
   - **Проверка реальных ключей `zynthian_lv2` обязательна**: для LV2-плагинов на базе `lv2:Parameter` / `patch:writable` (например, JUCE-плагины вроде Vaporizer2) Zynthian (`zynthian_lv2.get_plugin_ports`) добавляет к `symbol` префикс из URI плагина (например, `VASTvaporizer2_m_fFilterCutoff_Filter1` вместо `m_fFilterCutoff_Filter1`). Всегда проверяй реальные ключи `controllers_dict` на Zynthian через `zynthian_lv2.get_plugin_ports(<plugin_url>)` и индексируй как полный `symbol`, так и суффикс без префикса плагина, иначе `ctrl_screens_dict` окажется пустым и страницы энкодеров не появятся.
 
 ## 7. Обновление оболочек на Zynthian
-- `./install.sh root@zynthian.local` устанавливает полный LV2-бандл.
+- `./install.sh root@zynthian.local` устанавливает полный LV2-бандл (`ui-synths.zyngui.lv2`).
 - `./install.sh --check` проверяет исходники без установки.
-- Патчи UI отключены; их файлы остаются в patches/ для просмотра и отката.
+- Патчей `zynthian-ui` в пакете нет.
 - Список содержит только компактные страницы оболочки (у синтезаторов — до 6),
   без добавления сырых страниц LV2. Подбанки перепривязывают те же 4 энкодера.
 - Все контроллеры и их обозначения сохраняются. Canvas-элементы
