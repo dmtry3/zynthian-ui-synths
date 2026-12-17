@@ -122,8 +122,6 @@ resolution after simulating removal of the known legacy wrappers in that private
 world. This does not install files or change the running UI, chains or audio.
 Visual validation after an actual installation is still required.
 
-The `package/` catalog entry uses author `dmtry3` (from the repository identity)
-and license `GPL-3.0-or-later` (matching `LICENSE`). Its screenshot is still the
-existing Surge XT image, not a new screenshot of this migration: refresh the
-screenshot on the instrument, then review the catalog package before publishing.
-No catalog PR or release tag is requested in this task.
+The `package/` catalog entry uses author `dmtry3` (from the repository identity),
+license `GPL-3.0-or-later` (matching `LICENSE`), and release tag `v0.1.0`.
+Catalog PR: https://github.com/zynthian/zynthian-packages/pull/27
