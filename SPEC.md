@@ -120,5 +120,5 @@ world. This does not install files or change the running UI, chains or audio.
 Visual validation after an actual installation is still required.
 
 The `package/` catalog entry uses author `dmtry3` (from the repository identity),
-license `GPL-3.0-or-later` (matching `LICENSE`), and release tag `v0.1.0`.
-Catalog PR: https://github.com/zynthian/zynthian-packages/pull/27
+license `GPL-3.0-or-later` (matching `LICENSE`), and release tag `v0.2.0`.
+Catalog PR: https://github.com/zynthian/zynthian-packages/pull/30
