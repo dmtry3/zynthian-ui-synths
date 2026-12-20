@@ -77,7 +77,7 @@ class InstallTests(unittest.TestCase):
             installer.main(["install"] + args)
             dest = prefix / "zynthian-plugins/lv2-widgets" / installer.BUNDLE
             self.assertTrue((dest / "manifest.ttl").is_file())
-            self.assertEqual(len(list(dest.glob("zynthian_widget_*.py"))), 32)
+            self.assertEqual(len(list(dest.glob("zynthian_widget_*.py"))), 30)
             self.assertTrue((prefix / "config/lv2.stamp").is_file())
             (dest / "obsolete.py").write_text("old")
             installer.main(["install"] + args)
@@ -90,7 +90,7 @@ class InstallTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             source = Path(tmp) / "source"
             shutil.copytree(ROOT / installer.BUNDLE, source)
-            widget = source / "zynthian_widget_surge_xt.py"
+            widget = source / "zynthian_widget_vitalium.py"
             os.utime(widget, (1000, 1000))
             destination = Path(tmp) / "widgets" / installer.BUNDLE
             installer.install(source, destination)
@@ -135,7 +135,7 @@ class InstallTests(unittest.TestCase):
         )
         self.assertIn(f'size: "{bundle_size}"', info_text)
         self.assertIn(f'content: "zynthian-plugins/lv2-widgets/{installer.BUNDLE}"', info_text)
-        self.assertTrue((ROOT / "package" / "Art" / "zui_control_widget_surge_xt.png").is_file())
+        self.assertTrue((ROOT / "package" / "Art" / "zui_control_widget_ripplerx.png").is_file())
         script_text = script_path.read_text()
         self.assertIn('PACKAGE_TYPE="lv2_widget"', script_text)
         self.assertIn(f'BUNDLE="{installer.BUNDLE}"', script_text)

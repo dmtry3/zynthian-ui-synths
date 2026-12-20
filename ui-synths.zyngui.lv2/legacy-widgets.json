@@ -72,12 +72,6 @@
     "manifest_sha256": "27004923ddab91ce90fe9b3b986a6f8203fdb6c039b6870cef2530fbbee96f55"
   },
   {
-    "bundle": "dexed-zyngui.lv2",
-    "file": "zynthian_widget_dexed.py",
-    "sha256": "177e12a441fb46b204a78191bce22c0eb818b8139999df01e98332c7f690566a",
-    "manifest_sha256": "f32119027dc43e040ee172301af7a56e6a67b3f43b3a53e55e72dbef6d19fb70"
-  },
-  {
     "bundle": "dragonfly_hall_reverb-zyngui.lv2",
     "file": "zynthian_widget_dragonfly_hall_reverb.py",
     "sha256": "484a6e74e97f8429d7d2dbbfef4819b4fce066fbda84dd74966dd11972842eb1",
@@ -130,12 +124,6 @@
     "file": "zynthian_widget_shiroverb.py",
     "sha256": "108124fceddc07bbdfd4321df3a9513503e2e8c6c12e2aa642d0ec7e50f4724e",
     "manifest_sha256": "2f2a7b654192e46351174105e55797bd9d1b6e5545a4abba70c08c977a68354f"
-  },
-  {
-    "bundle": "surge_xt-zyngui.lv2",
-    "file": "zynthian_widget_surge_xt.py",
-    "sha256": "34a88bdb856c2a8550ea6defde4e84568156b64e259e4bf7ae1834b7de86cc9d",
-    "manifest_sha256": "650df5b12b700e6d2c5c30727f34e046cbe82ca70ee9e0a939fa71195409c058"
   },
   {
     "bundle": "tal-dub-3-zyngui.lv2",

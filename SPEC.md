@@ -1,13 +1,13 @@
 # UI Synths — Tomita widget bundle
 
 Case B of zynthian-lv2-plugin: touch workstation widgets for existing LV2 plugins.
-The name, DSP, plugin URIs and controller symbols remain unchanged. All 32 LV2 widgets
+The name, DSP, plugin URIs and controller symbols remain unchanged. All 30 LV2 widgets
 work with Tomita's `zyngui:widget` loader without any UI patches or standalone-engine
 widgets.
 
 ## Identity and delivery
 
-- One multi-plugin extension bundle: `ui-synths.zyngui.lv2` (32 UIs).
+- One multi-plugin extension bundle: `ui-synths.zyngui.lv2` (30 UIs).
 - No new plugin declarations, DSP binaries, native X11 UIs or dependencies.
 - Widget modules retain their names and module-level `MULTI_INSTANCE = True`.
 - The loader finds each class by the exact file stem, including the existing
@@ -55,12 +55,11 @@ The shared `RetainedCanvas` allocates primitive slots on first use and reuses th
 on subsequent frames and tab visits. Unused slots are hidden. Identical frames
 make no Canvas changes; changed frames send only changed coordinates and options.
 Layout changes may allocate additional slots once. x42 widgets redraw at most
-once per refresh. Surge's factory-FXP fallback runs only when attached/shown for
-a changed preset; it does not scan or read preset files in `refresh_gui()`.
+once per refresh.
 
 ## Legacy migration
 
-The instrument already has 32 generated `<symbol>-zyngui.lv2` wrappers with the
+The instrument may have 30 generated `<symbol>-zyngui.lv2` wrappers with the
 old code. `legacy-widgets.json` records the exact Python and manifest hashes of
 these known versions. Installation verifies them before changing the destination,
 then preserves matching old bundles under `config/ui-synths-backups/`, outside
@@ -88,7 +87,6 @@ only output control ports, never audio or atom ports.
 | Calf Tape Simulator | `http://calf.sourceforge.net/plugins/TapeSimulator` | 10 | `meter_inL`, `meter_inR`, `meter_outL`, `meter_outR`, `clip_inL`, `clip_inR`, `clip_outL`, `clip_outR` |
 | Calf Transient Designer | `http://calf.sourceforge.net/plugins/TransientDesigner` | 18 | `meter_inL`, `meter_inR`, `meter_outL`, `meter_outR`, `clip_inL`, `clip_inR`, `clip_outL`, `clip_outR` |
 | CHOWTapeModel | `https://github.com/jatinchowdhury18/AnalogTapeModel` | 53 | `lv2_latency` |
-| Dexed | `https://github.com/dcoredump/dexed.lv2` | 168 |  |
 | Dragonfly Hall Reverb | `https://github.com/michaelwillis/dragonfly-reverb` | 18 |  |
 | Dragonfly Plate Reverb | `urn:dragonfly:plate` | 9 |  |
 | Dragonfly Room Reverb | `urn:dragonfly:room` | 17 |  |
@@ -98,7 +96,6 @@ only output control ports, never audio or atom ports.
 | OB-Xf | `urn:org.surge-synth-team.OB-Xf` | 104 | `latency` |
 | RipplerX | `https://github.com/tiagolr/ripplerx` | 79 | `latency` |
 | Shiroverb | `https://github.com/ninodewit/SHIRO-Plugins/plugins/shiroverb` | 8 |  |
-| Surge XT | `https://surge-synthesizer.github.io/lv2/surge-xt` | 777 | `latency` |
 | Tal-Dub-3 | `urn:juce:TalDub3` | 15 |  |
 | Temper | `https://github.com/creativeintent/temper` | 8 |  |
 | Vaporizer2 | `https://www.vast-dynamics.com/plugins/VASTvaporizer2` | 757 | `latency` |

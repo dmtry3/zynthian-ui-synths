@@ -8,10 +8,8 @@
 
 ## Скриншоты
 
-| Surge XT | Dexed |
-| :---: | :---: |
-| ![Surge XT](screenshots/surge_xt.png) | ![Dexed](screenshots/dexed.png) |
 | **RipplerX** | **Calf Multi Chorus** |
+| :---: | :---: |
 | ![RipplerX](screenshots/ripplerx.png) | ![Calf Multi Chorus](screenshots/calf_multi_chorus.png) |
 | **Dragonfly Hall Reverb** | |
 | ![Dragonfly Hall Reverb](screenshots/dragonfly_hall_reverb.png) | |
@@ -28,15 +26,13 @@
 
 ---
 
-## Синтезаторы (9)
+## Синтезаторы (7)
 
 | Синтезатор | Файл виджета | Возможности |
 | --- | --- | --- |
-| **Surge XT** | `zynthian_widget_surge_xt.py` | 6 вкладок (`Macro`, `Osc`, `Filter`, `Env`, `LFO/Mod`, `Mix/FX`), Scene A/B, двойной график F1/F2, динамические параметры осцилляторов, `ECO` |
 | **Monique** | `zynthian_widget_monique.py` | 6 вкладок (`Morph`, `Osc/FM`, `Filter`, `Env/LFO`, `Arp/Seq`, `EQ/FX`), 4 фейдера морфинга + MFO, 3 параллельных фильтра, 16-шаговый секвенсор, 7-полосный EQ |
 | **Vitalium** | `zynthian_widget_vitalium.py` | 6 вкладок (`Macro`, `Osc`, `Filter`, `Env`, `LFO`, `FX`), 3 осц. + сэмплер, 3 фильтра (F1/F2/FX), 6 ENV, 8 LFO/RND, 8 FX-модулей, `ECO` |
 | **Vaporizer2** | `zynthian_widget_vaporizer2.py` | 6 вкладок (`Macro`, `Osc`, `Filter`, `Env`, `LFO/Arp`, `FX`), матрица модуляции на 16 слотов, 4× WT осц. + сэмплер, 3× 62-модельных фильтра, 5 MSEG, 3 шины FX, `ECO` |
-| **Dexed** | `zynthian_widget_dexed.py` | 6 вкладок (`Algo`, `Osc`, `Env`, `Scale`, `LFO`, `Filter`), живая диаграмма 32 алгоритмов DX7, микшер 6 операторов, 2D-огибающие R1–4/L1–4, `ECO` |
 | **RipplerX** | `zynthian_widget_ripplerx.py` | 6 вкладок (`Couple`, `Model`, `Body`, `Mallet`, `Noise`, `VelMod`), схема `A+B`/`A>B`, 12 акустических моделей, 16 молоточков, `ECO` |
 | **Noize Mak3r** | `zynthian_widget_noize_mak3r.py` | 6 вкладок (`Osc`, `Filter`, `Env`, `LFO`, `FX`, `Perf`), 2 осц. + sub, 11 моделей фильтров, 2D ADSR + Free AD, 2 LFO, Juno Chorus I/II + Reverb/Delay |
 | **OB-Xf** | `zynthian_widget_ob-xf.py` | 6 вкладок (`Osc`, `Filter`, `Env`, `LFO`, `Voices`, `Perf`), двойной VCO + X-Mod, морф-фильтр 2P + 4P/15 Xpander, панорамирование 8 голосов, `ECO` |
@@ -73,7 +69,7 @@
 ## Установка (Tomita)
 
 Нужен Zynthian с поддержкой `zyngui:widget` (проверено по Tomita `314e5a05`).
-Бандл содержит **32 LV2-виджета**, HTML-справку и общий код Canvas.
+Бандл содержит **30 LV2-виджетов**, HTML-справку и общий код Canvas.
 Он дополняет установленные плагины, не устанавливая и не меняя их DSP-бинарники.
 Исходники находятся в [`ui-synths.zyngui.lv2/`](ui-synths.zyngui.lv2/), URI плагинов —
 в [`widgets.json`](widgets.json).
@@ -126,7 +122,7 @@ python3 -m unittest discover -s tests -v
 TOMITA_UI_DIR=/path/to/zynthian-ui python3 -m unittest discover -s tests -v
 ```
 
-Тесты проверяют загрузку 32 виджетов, отрисовку вкладок, повторное использование
+Тесты проверяют загрузку 30 виджетов, отрисовку вкладок, повторное использование
 Canvas, компактное число страниц, перепривязку подбанков, обозначения контроллеров, обновления x42,
 установку/обновление/удаление и восстановление прежнего бандла при ошибке замены.
 Tk заменён счётчиком операций; визуальная проверка на инструменте выполняется

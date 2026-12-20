@@ -205,7 +205,7 @@ class WidgetTests(unittest.TestCase):
         return widget, processor, sentinel
 
     def test_all_widgets_load_render_and_preserve_host_designations(self):
-        self.assertEqual(len(self.modules), 32)
+        self.assertEqual(len(self.modules), 30)
         with patch("time.monotonic", return_value=100):
             for module in self.modules:
                 with self.subTest(module=module.__name__):
@@ -280,7 +280,7 @@ class WidgetTests(unittest.TestCase):
     def test_bundle_references_all_modules_and_help(self):
         manifest = (BUNDLE / "manifest.ttl").read_text()
         widgets = json.loads((ROOT / "widgets.json").read_text())
-        self.assertEqual(len(widgets), 32)
+        self.assertEqual(len(widgets), 30)
         self.assertNotIn("lv2:Plugin", manifest.replace("# UI Synths: UIs for existing plugins, without duplicate lv2:Plugin declarations.", ""))
         for widget in widgets:
             self.assertIn("<" + widget["uri"] + "> ui:ui", manifest)
@@ -328,20 +328,22 @@ class WidgetTests(unittest.TestCase):
                             self.assertIn(controller, original)
 
     def test_subbank_rebinds_controls_without_adding_pages(self):
-        module = next(m for m in self.modules if m.__name__ == "zynthian_widget_surge_xt")
+        module = next(m for m in self.modules if m.__name__ == "zynthian_widget_vitalium")
         widget, processor, _ = self.make_widget(module)
-        keys = ["macro_" + str(i) for i in range(8)]
+        bank0 = ["macro_control_1", "macro_control_2", "macro_control_3", "macro_control_4"]
+        bank1 = ["portamento_time", "voice_transpose", "voice_tune", "velocity_track"]
+        keys = bank0 + bank1
         processor.controllers_dict = {
             key: types.SimpleNamespace(symbol=key, name=key, value=0) for key in keys
         }
         widget.set_processor(processor)
         widget._rebuild_all_pages()
         pages = list(processor.ctrl_screens_dict)
-        self.assertEqual(processor.ctrl_screens_dict["Macro"], [processor.controllers_dict[k] for k in keys[:4]])
+        self.assertEqual(processor.ctrl_screens_dict["Macro"], [processor.controllers_dict[k] for k in bank0])
         widget.macro_bank = 1
         widget._live_swap_encoders("Macro")
         self.assertEqual(list(processor.ctrl_screens_dict), pages)
-        self.assertEqual(processor.ctrl_screens_dict["Macro"], [processor.controllers_dict[k] for k in keys[4:]])
+        self.assertEqual(processor.ctrl_screens_dict["Macro"], [processor.controllers_dict[k] for k in bank1])
 
     def test_monique_subbanks_and_module_selectors_keep_six_pages(self):
         module = next(m for m in self.modules if m.__name__ == "zynthian_widget_monique")

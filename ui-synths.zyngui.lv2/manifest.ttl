@@ -74,12 +74,6 @@
     zyngui:apiVersion 1 ;
     zyngui:help <zynthian_widget_chowtapemodel.html> .
 
-<https://github.com/dcoredump/dexed.lv2> ui:ui <http://zynthian.org/plugins/zyngui/user/ui-synths#dexed> .
-<http://zynthian.org/plugins/zyngui/user/ui-synths#dexed> a zyngui:widget ;
-    ui:binary <zynthian_widget_dexed.py> ;
-    zyngui:apiVersion 1 ;
-    zyngui:help <zynthian_widget_dexed.html> .
-
 <https://github.com/michaelwillis/dragonfly-reverb> ui:ui <http://zynthian.org/plugins/zyngui/user/ui-synths#dragonfly_hall_reverb> .
 <http://zynthian.org/plugins/zyngui/user/ui-synths#dragonfly_hall_reverb> a zyngui:widget ;
     ui:binary <zynthian_widget_dragonfly_hall_reverb.py> ;
@@ -133,12 +127,6 @@
     ui:binary <zynthian_widget_shiroverb.py> ;
     zyngui:apiVersion 1 ;
     zyngui:help <zynthian_widget_shiroverb.html> .
-
-<https://surge-synthesizer.github.io/lv2/surge-xt> ui:ui <http://zynthian.org/plugins/zyngui/user/ui-synths#surge_xt> .
-<http://zynthian.org/plugins/zyngui/user/ui-synths#surge_xt> a zyngui:widget ;
-    ui:binary <zynthian_widget_surge_xt.py> ;
-    zyngui:apiVersion 1 ;
-    zyngui:help <zynthian_widget_surge_xt.html> .
 
 <urn:juce:TalDub3> ui:ui <http://zynthian.org/plugins/zyngui/user/ui-synths#tal-dub-3> .
 <http://zynthian.org/plugins/zyngui/user/ui-synths#tal-dub-3> a zyngui:widget ;

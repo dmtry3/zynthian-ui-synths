@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# UI Synths / Tomita: install the complete 32-widget zyngui:widget LV2 bundle.
+# UI Synths / Tomita: install the complete 30-widget zyngui:widget LV2 bundle.
 REPO_SLUG="${ZYNTHIAN_UI_SYNTHS_REPO:-dmtry3/zynthian-ui-synths}"
 REPO_BRANCH="${ZYNTHIAN_UI_SYNTHS_BRANCH:-main}"
 ZYNTHIAN_ROOT="${ZYNTHIAN_DIR:-/zynthian}"
@@ -16,7 +16,7 @@ cleanup() {
 trap cleanup EXIT
 usage() {
     cat <<EOF
-UI Synths / Tomita installer (32 LV2 widgets, no UI patches)
+UI Synths / Tomita installer (30 LV2 widgets, no UI patches)
 Usage: install.sh [--local | user@host] [OPTIONS]
   --uninstall       Remove only ui-synths.zyngui.lv2
   --check           Validate the source bundle locally; do not install

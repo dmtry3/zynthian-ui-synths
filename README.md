@@ -8,10 +8,8 @@ Custom touch-first workstation widgets for **Zynthian** (V5 800×480 & touchscre
 
 ## Screenshots
 
-| Surge XT | Dexed |
-| :---: | :---: |
-| ![Surge XT](screenshots/surge_xt.png) | ![Dexed](screenshots/dexed.png) |
 | **RipplerX** | **Calf Multi Chorus** |
+| :---: | :---: |
 | ![RipplerX](screenshots/ripplerx.png) | ![Calf Multi Chorus](screenshots/calf_multi_chorus.png) |
 | **Dragonfly Hall Reverb** | |
 | ![Dragonfly Hall Reverb](screenshots/dragonfly_hall_reverb.png) | |
@@ -28,15 +26,13 @@ Custom touch-first workstation widgets for **Zynthian** (V5 800×480 & touchscre
 
 ---
 
-## Included Synthesizers (9)
+## Included Synthesizers (7)
 
 | Synth | Widget File | Highlights |
 | --- | --- | --- |
-| **Surge XT** | `zynthian_widget_surge_xt.py` | 6 tabs (`Macro`, `Osc`, `Filter`, `Env`, `LFO/Mod`, `Mix/FX`), Scene A/B, dual F1/F2 Bode curve, dynamic osc params, `ECO` tamer |
 | **Monique** | `zynthian_widget_monique.py` | 6 tabs (`Morph`, `Osc/FM`, `Filter`, `Env/LFO`, `Arp/Seq`, `EQ/FX`), 4 morph faders + MFO, 3 parallel filters, 16-step seq, 7-band EQ |
 | **Vitalium** | `zynthian_widget_vitalium.py` | 6 tabs (`Macro`, `Osc`, `Filter`, `Env`, `LFO`, `FX`), 3 oscs + sample, 3 filters (F1/F2/FX), 6 ENVs, 8 LFO/RND, 8 FX modules, `ECO` tamer |
 | **Vaporizer2** | `zynthian_widget_vaporizer2.py` | 6 tabs (`Macro`, `Osc`, `Filter`, `Env`, `LFO/Arp`, `FX`), 16-slot Mod Matrix, 4× WT oscs + Sampler, 3× 62-model filters, 5 MSEGs, 3 FX busses, `ECO` tamer |
-| **Dexed** | `zynthian_widget_dexed.py` | 6 tabs (`Algo`, `Osc`, `Env`, `Scale`, `LFO`, `Filter`), live 32-algorithm DX7 diagram, 6-OP mixer, 4-stage R1–4/L1–4 2D envelopes, `ECO` voice cap |
 | **RipplerX** | `zynthian_widget_ripplerx.py` | 6 tabs (`Couple`, `Model`, `Body`, `Mallet`, `Noise`, `VelMod`), `A+B`/`A>B` signal flow, 12 acoustic models, 16 mallets, `ECO` partial cap |
 | **Noize Mak3r** | `zynthian_widget_noize_mak3r.py` | 6 tabs (`Osc`, `Filter`, `Env`, `LFO`, `FX`, `Perf`), dual oscs + sub, 11 filter models, 2D ADSR + Free AD, 2 LFOs, Juno Chorus I/II + Reverb/Delay |
 | **OB-Xf** | `zynthian_widget_ob-xf.py` | 6 tabs (`Osc`, `Filter`, `Env`, `LFO`, `Voices`, `Perf`), Oberheim dual VCOs + X-Mod, 2P morph + 4P/15 Xpander filters, 8-voice pan spread, `ECO` tamer |
@@ -73,7 +69,7 @@ Custom touch-first workstation widgets for **Zynthian** (V5 800×480 & touchscre
 ## Installation (Tomita)
 
 Requires Zynthian UI with `zyngui:widget` support (tested against Tomita `314e5a05`).
-The bundle contains **32 LV2 widgets**, their HTML help and a shared Canvas runtime.
+The bundle contains **30 LV2 widgets**, their HTML help and a shared Canvas runtime.
 It extends existing plugins and does not install or change their DSP binaries.
 Sources are in [`ui-synths.zyngui.lv2/`](ui-synths.zyngui.lv2/); plugin URI mappings are in
 [`widgets.json`](widgets.json).
@@ -125,7 +121,7 @@ python3 -m unittest discover -s tests -v
 TOMITA_UI_DIR=/path/to/zynthian-ui python3 -m unittest discover -s tests -v
 ```
 
-Tests cover loading all 32 widgets, tab rendering, Canvas reuse, preservation of
+Tests cover loading all 30 widgets, tab rendering, Canvas reuse, preservation of
 compact page counts, sub-bank bindings, host designations, x42 refresh counts, install/update/uninstall and
 rollback after a failed bundle replacement. They use a counting Tk backend and
 complement visual testing on the instrument. See [`SPEC.md`](SPEC.md).

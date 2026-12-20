@@ -230,21 +230,6 @@
     "description": "Tape saturation, wow/flutter, loss, degradation, tone and compression controls."
   },
   {
-    "name": "Dexed",
-    "uri": "https://github.com/dcoredump/dexed.lv2",
-    "file": "zynthian_widget_dexed.py",
-    "tabs": [
-      "Algo",
-      "Osc",
-      "Env",
-      "Scale",
-      "LFO",
-      "Filter"
-    ],
-    "outputs": [],
-    "description": "DX7 algorithm, six-operator mixing, envelopes, scaling, LFO and filter controls."
-  },
-  {
     "name": "Dragonfly Hall Reverb",
     "uri": "https://github.com/michaelwillis/dragonfly-reverb",
     "file": "zynthian_widget_dragonfly_hall_reverb.py",
@@ -368,23 +353,6 @@
     ],
     "outputs": [],
     "description": "Shimmer pitch, reverb space and tone controls."
-  },
-  {
-    "name": "Surge XT",
-    "uri": "https://surge-synthesizer.github.io/lv2/surge-xt",
-    "file": "zynthian_widget_surge_xt.py",
-    "tabs": [
-      "Macro",
-      "Osc",
-      "Filter",
-      "Env",
-      "LFO/Mod",
-      "Mix/FX"
-    ],
-    "outputs": [
-      "latency"
-    ],
-    "description": "Scene, macro, oscillator, filter, envelope, modulation and mixer/FX controls."
   },
   {
     "name": "Tal-Dub-3",
