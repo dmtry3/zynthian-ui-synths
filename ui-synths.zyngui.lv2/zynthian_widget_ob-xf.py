@@ -1309,6 +1309,29 @@ class zynthian_widget_ob_xf(_ui_synths_common.SynthsWidgetBase):
             setattr(self, bank_kind, bank_idx)
             self._live_swap_encoders(self.active_tab)
 
+    def _step_subsection(self, delta):
+        t = self.active_tab
+        if t == "Osc":
+            self.osc_bank = (self.osc_bank + delta) % 3
+        elif t == "Filter":
+            self.flt_bank = (self.flt_bank + delta) % 2
+        elif t == "Env":
+            states = [(0, 0), (0, 1), (1, 0), (1, 1)]
+            cur = (self.env_idx, self.env_bank)
+            idx = states.index(cur) if cur in states else 0
+            self.env_idx, self.env_bank = states[(idx + delta) % len(states)]
+        elif t == "LFO":
+            states = [(0, 0), (0, 1), (1, 0), (1, 1)]
+            cur = (self.lfo_idx, self.lfo_bank)
+            idx = states.index(cur) if cur in states else 0
+            self.lfo_idx, self.lfo_bank = states[(idx + delta) % len(states)]
+        elif t == "Voices":
+            self.voice_bank = (self.voice_bank + delta) % 3
+        elif t == "Perf":
+            self.perf_bank = (self.perf_bank + delta) % 3
+        self._live_swap_encoders(self.active_tab)
+        return True
+
     def _on_press(self, event):
         kind, payload = self._find_hit(event.x, event.y)
         self.drag_target = None

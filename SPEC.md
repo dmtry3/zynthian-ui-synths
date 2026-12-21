@@ -46,6 +46,15 @@ Zynthian's standard graphs. Port symbols and LV2 port groups are not modified.
 Theme background, panel and text colors come from Zynthian; semantic tab accents
 retain the existing workstation palette.
 
+Hardware navigation (Tomita V5/Z2 switches and CUIA):
+- **ALT mode disabled**: `LEFT`/`RIGHT` are never captured by the widget
+  (standard chain rotation); `Short UP`/`DOWN` rotate 2nd-level widget blocks /
+  subsections (falling back to sections on single-level effects, or raw pages
+  when viewing a raw page in `A` mode); `Bold UP`/`DOWN` rotate 1st-level
+  widget sections (tabs). Push-bound UP/DOWN switches are deferred until release
+  so Bold does not step a subsection before jumping sections.
+- **ALT mode enabled**: `LEFT`/`RIGHT` navigate 1st-level widget sections (tabs).
+
 ## Lifecycle and rendering
 
 Use the unmodified host `update()` and its visibility checks / monitor polling.
@@ -120,5 +129,5 @@ world. This does not install files or change the running UI, chains or audio.
 Visual validation after an actual installation is still required.
 
 The `package/` catalog entry uses author `dmtry3` (from the repository identity),
-license `GPL-3.0-or-later` (matching `LICENSE`), and release tag `v0.2.0`.
+license `GPL-3.0-or-later` (matching `LICENSE`), and release tag `v0.3.0`.
 Catalog PR: https://github.com/zynthian/zynthian-packages/pull/30

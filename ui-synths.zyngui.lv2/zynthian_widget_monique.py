@@ -1967,6 +1967,29 @@ class zynthian_widget_monique(_ui_synths_common.SynthsWidgetBase):
             setattr(self, bank_kind, bank_idx)
             self._live_swap_encoders()
 
+    def _step_subsection(self, delta):
+        t = self.active_tab
+        if t == "Morph":
+            self.morph_bank = (self.morph_bank + delta) % 3
+        elif t == "Osc/FM":
+            self.osc_idx = (self.osc_idx + delta) % 4
+        elif t == "Filter":
+            states = [(0, 0), (0, 1), (0, 2), (1, 0), (1, 1), (1, 2), (2, 0), (2, 1), (2, 2), (0, 3)]
+            cur = (0, 3) if self.flt_bank == 3 else (self.flt_idx, self.flt_bank)
+            idx = states.index(cur) if cur in states else 0
+            self.flt_idx, self.flt_bank = states[(idx + delta) % len(states)]
+        elif t == "Env/LFO":
+            states = [(0, 0), (1, 0), (1, 1), (2, 0), (2, 1), (3, 0), (3, 1)]
+            cur = (0, 0) if self.env_idx == 0 else (self.env_idx, self.env_bank)
+            idx = states.index(cur) if cur in states else 0
+            self.env_idx, self.env_bank = states[(idx + delta) % len(states)]
+        elif t == "Arp/Seq":
+            self.arp_bank = (self.arp_bank + delta) % 3
+        elif t == "EQ/FX":
+            self.fx_bank = (self.fx_bank + delta) % 4
+        self._live_swap_encoders()
+        return True
+
     def _on_press(self, event):
         kind, payload = self._find_hit(event.x, event.y)
         self.drag_target = None

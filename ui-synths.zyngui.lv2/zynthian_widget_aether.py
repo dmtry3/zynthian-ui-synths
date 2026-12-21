@@ -235,6 +235,11 @@ class zynthian_widget_aether(_ui_synths_common.SynthsWidgetBase):
             pass
         return False
 
+    def _step_subsection(self, delta):
+        self.sub_bank = (self.sub_bank + delta) % 2
+        self._live_swap(self.active_tab)
+        return True
+
     def _follow_page(self):
         try:
             info = self.zyngui_control.screen_info

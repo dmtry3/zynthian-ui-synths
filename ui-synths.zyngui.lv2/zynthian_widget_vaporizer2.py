@@ -2263,6 +2263,41 @@ class zynthian_widget_vaporizer2(_ui_synths_common.SynthsWidgetBase):
             setattr(self, bank_kind, bank_idx)
             self._live_swap_encoders(self.active_tab)
 
+    def _step_subsection(self, delta):
+        t = self.active_tab
+        if t == "Macro":
+            self.macro_bank = (self.macro_bank + delta) % 3
+        elif t == "Osc":
+            states = [(i, b) for i in range(4) for b in range(3)] + [(4, 0), (4, 1), (5, 0), (5, 1)]
+            cur = (self.osc_idx, min(self.osc_bank, 1 if self.osc_idx >= 4 else 2))
+            idx = states.index(cur) if cur in states else 0
+            self.osc_idx, self.osc_bank = states[(idx + delta) % len(states)]
+        elif t == "Filter":
+            states = [(i, b) for i in range(3) for b in range(3)]
+            cur = (self.flt_idx, self.flt_bank)
+            idx = states.index(cur) if cur in states else 0
+            self.flt_idx, self.flt_bank = states[(idx + delta) % len(states)]
+        elif t == "Env":
+            states = [(i, b) for i in range(5) for b in range(2)]
+            cur = (self.env_idx, self.env_bank)
+            idx = states.index(cur) if cur in states else 0
+            self.env_idx, self.env_bank = states[(idx + delta) % len(states)]
+        elif t == "LFO/Arp":
+            self.lfo_slot = (self.lfo_slot + delta) % len(LFO_ARP_SLOTS)
+        elif t == "FX":
+            states = []
+            for fi, mod in enumerate(FX_MODULES):
+                if mod[0] == "eq":
+                    states.extend([(fi, 0), (fi, 1)])
+                else:
+                    states.append((fi, 0))
+            cur_eq = self.eq_bank if FX_MODULES[self.fx_idx][0] == "eq" else 0
+            cur = (self.fx_idx, cur_eq)
+            idx = states.index(cur) if cur in states else 0
+            self.fx_idx, self.eq_bank = states[(idx + delta) % len(states)]
+        self._live_swap_encoders(self.active_tab)
+        return True
+
     def _on_press(self, event):
         kind, payload = self._find_hit(event.x, event.y)
         self.drag_target = None

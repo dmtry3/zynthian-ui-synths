@@ -411,6 +411,127 @@ class WidgetTests(unittest.TestCase):
                 self.assertFalse(widget._show_all_pages)
                 self.assertEqual(list(processor.ctrl_screens_dict), ["Tab 1"])
 
+    def test_hardware_navigation_alt_short_bold_and_left_right(self):
+        cfg = sys.modules["zyngui.zynthian_gui_config"]
+        # Simulate V5 custom switch wiring: swi 14 = UP (Push), swi 18 = DOWN (Push),
+        # swi 17 = LEFT (Push), swi 19 = RIGHT (Push). Index = swi - 4.
+        custom_actions = [{} for _ in range(20)]
+        custom_actions[14 - 4] = {"P": "ARROW_UP", "S": "", "B": ""}
+        custom_actions[18 - 4] = {"P": "ARROW_DOWN", "S": "", "B": ""}
+        custom_actions[17 - 4] = {"P": "ARROW_LEFT", "S": "", "B": ""}
+        custom_actions[19 - 4] = {"P": "ARROW_RIGHT", "S": "", "B": ""}
+        cfg.custom_switch_ui_actions = custom_actions
+
+        # 1) Multi-level synth (Vitalium):
+        vit_mod = next(m for m in self.modules if m.__name__ == "zynthian_widget_vitalium")
+        widget, processor, _ = self.make_widget(vit_mod)
+        widget.zyngui_control.get_alt_mode = MagicMock(return_value=False)
+        widget.zyngui_control.param_editor_zctrl = None
+        widget.zyngui.alt_mode = False
+        widget.set_widget_pages({t: [MagicMock()] for t in vit_mod.TABS})
+        widget.active_tab = "Macro"
+        widget.macro_bank = 0
+
+        # ALT disabled: LEFT / RIGHT must NOT be captured (standard chain rotation)
+        self.assertFalse(widget.cuia_arrow_left())
+        self.assertFalse(widget.cuia_arrow_right())
+        self.assertFalse(widget.switch(17, "P"))
+        self.assertFalse(widget.switch(19, "P"))
+        self.assertEqual(widget.active_tab, "Macro")
+
+        # ALT disabled: Short UP / DOWN rotates 2nd-level subsections (blocks)
+        self.assertTrue(widget.cuia_arrow_down())
+        self.assertEqual(widget.active_tab, "Macro")
+        self.assertEqual(widget.macro_bank, 1)
+        self.assertTrue(widget.cuia_arrow_up())
+        self.assertEqual(widget.macro_bank, 0)
+        self.assertTrue(widget.cuia_arrow_up())
+        self.assertEqual(widget.macro_bank, 3)  # wraps around 4 macro banks
+
+        # V5 physical push-bound UP/DOWN: Push is deferred, Short steps subsection, Bold steps section
+        self.assertTrue(widget.switch(18, "P"))  # deferred
+        self.assertEqual(widget.macro_bank, 3)
+        self.assertTrue(widget.switch(18, "S"))  # short release -> subsection
+        self.assertEqual(widget.macro_bank, 0)
+        self.assertEqual(widget.active_tab, "Macro")
+
+        self.assertTrue(widget.switch(18, "P"))  # deferred
+        self.assertTrue(widget.switch(18, "B"))  # bold release -> 1st-level section
+        self.assertEqual(widget.active_tab, "Osc")
+        self.assertTrue(widget.switch(14, "B"))  # bold UP -> back to Macro
+        self.assertEqual(widget.active_tab, "Macro")
+
+        # Bold CUIA UP / DOWN also rotates 1st-level sections
+        self.assertTrue(widget.cuia_arrow_down(["B"]))
+        self.assertEqual(widget.active_tab, "Osc")
+        self.assertTrue(widget.cuia_arrow_up("B"))
+        self.assertEqual(widget.active_tab, "Macro")
+
+        # ALT enabled: LEFT / RIGHT navigates 1st-level sections
+        widget.zyngui_control.get_alt_mode.return_value = True
+        self.assertTrue(widget.cuia_arrow_right())
+        self.assertEqual(widget.active_tab, "Osc")
+        self.assertTrue(widget.cuia_arrow_left())
+        self.assertEqual(widget.active_tab, "Macro")
+        self.assertTrue(widget.cuia_arrow_left())
+        self.assertEqual(widget.active_tab, "FX")
+
+        # 2) Multi-level effect (Aether): Short UP/DOWN toggles sub_bank; Bold switches tab & resets sub_bank
+        aet_mod = next(m for m in self.modules if m.__name__ == "zynthian_widget_aether")
+        aw, _, _ = self.make_widget(aet_mod)
+        aw.zyngui_control.get_alt_mode = MagicMock(return_value=False)
+        aw.zyngui_control.param_editor_zctrl = None
+        aw.zyngui.alt_mode = False
+        aw.set_widget_pages({t: [MagicMock()] for t in aet_mod.TABS})
+        aw.active_tab = "Mix & Space"
+        aw.sub_bank = 0
+        self.assertTrue(aw.cuia_arrow_down())
+        self.assertEqual(aw.sub_bank, 1)
+        self.assertEqual(aw.active_tab, "Mix & Space")
+        self.assertTrue(aw.cuia_arrow_down(["B"]))
+        self.assertEqual(aw.active_tab, "Early")
+        self.assertEqual(aw.sub_bank, 0)
+
+        # 3) Single-level tabbed effect (Calf Reverb): Short & Bold rotate tabs; LEFT/RIGHT only with ALT
+        rev_mod = next(m for m in self.modules if m.__name__ == "zynthian_widget_calf_reverb")
+        rw, _, _ = self.make_widget(rev_mod)
+        rw.zyngui_control.get_alt_mode = MagicMock(return_value=False)
+        rw.zyngui_control.param_editor_zctrl = None
+        rw.zyngui.alt_mode = False
+        rw.set_widget_pages({t: [MagicMock()] for t in rev_mod.TABS})
+        rw.active_tab = "Space"
+        self.assertFalse(rw.cuia_arrow_left())
+        self.assertFalse(rw.cuia_arrow_right())
+        self.assertTrue(rw.cuia_arrow_down())
+        self.assertEqual(rw.active_tab, "EQ & Damp")
+        self.assertTrue(rw.cuia_arrow_up(["B"]))
+        self.assertEqual(rw.active_tab, "Space")
+        rw.zyngui_control.get_alt_mode.return_value = True
+        self.assertTrue(rw.cuia_arrow_right())
+        self.assertEqual(rw.active_tab, "EQ & Damp")
+
+        # 4) All 10 multi-level widgets step cleanly across every tab without raising
+        multi_names = {
+            "zynthian_widget_aether", "zynthian_widget_argotlunar2",
+            "zynthian_widget_chowtapemodel", "zynthian_widget_calf_organ",
+            "zynthian_widget_monique", "zynthian_widget_noize_mak3r",
+            "zynthian_widget_ob-xf", "zynthian_widget_ripplerx",
+            "zynthian_widget_vaporizer2", "zynthian_widget_vitalium",
+        }
+        for mod in self.modules:
+            if mod.__name__ not in multi_names:
+                continue
+            with self.subTest(multi=mod.__name__):
+                w, _, _ = self.make_widget(mod)
+                w.zyngui_control.get_alt_mode = MagicMock(return_value=False)
+                w.zyngui_control.param_editor_zctrl = None
+                w.zyngui.alt_mode = False
+                w.set_widget_pages({t: [MagicMock()] for t in mod.TABS})
+                for tab in mod.TABS:
+                    w.active_tab = tab
+                    self.assertTrue(w.cuia_arrow_down())
+                    self.assertTrue(w.cuia_arrow_up())
+
 
 if __name__ == "__main__":
     unittest.main()

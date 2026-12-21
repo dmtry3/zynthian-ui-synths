@@ -2269,6 +2269,35 @@ class zynthian_widget_vitalium(_ui_synths_common.SynthsWidgetBase):
             setattr(self, bank_kind, bank_idx)
             self._live_swap_encoders(self.active_tab)
 
+    def _step_subsection(self, delta):
+        t = self.active_tab
+        if t == "Macro":
+            self.macro_bank = (self.macro_bank + delta) % 4
+        elif t == "Osc":
+            states = [(i, b) for i in range(3) for b in range(3)] + [(3, 0), (3, 1)]
+            cur = (self.osc_idx, min(self.osc_bank, 1 if self.osc_idx == 3 else 2))
+            idx = states.index(cur) if cur in states else 0
+            self.osc_idx, self.osc_bank = states[(idx + delta) % len(states)]
+        elif t == "Filter":
+            states = [(i, b) for i in range(3) for b in range(3)]
+            cur = (self.flt_idx, self.flt_bank)
+            idx = states.index(cur) if cur in states else 0
+            self.flt_idx, self.flt_bank = states[(idx + delta) % len(states)]
+        elif t == "Env":
+            states = [(i, b) for i in range(6) for b in range(2)]
+            cur = (self.env_idx, self.env_bank)
+            idx = states.index(cur) if cur in states else 0
+            self.env_idx, self.env_bank = states[(idx + delta) % len(states)]
+        elif t == "LFO":
+            states = [(i, b) for i in range(len(LFO_SLOTS)) for b in range(2)]
+            cur = (self.lfo_idx, self.lfo_bank)
+            idx = states.index(cur) if cur in states else 0
+            self.lfo_idx, self.lfo_bank = states[(idx + delta) % len(states)]
+        elif t == "FX":
+            self.fx_idx = (self.fx_idx + delta) % len(FX_MODULES)
+        self._live_swap_encoders(self.active_tab)
+        return True
+
     def _on_press(self, event):
         kind, payload = self._find_hit(event.x, event.y)
         self.drag_target = None

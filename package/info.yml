@@ -1,10 +1,10 @@
 title: "UI Synths"
-version: "0.2.0"
+version: "0.3.0"
 icon: "Art/zui_control_widget_ripplerx.png"
 author: "dmtry3"
 license: "GPL-3.0-or-later"
 source_url: "https://github.com/dmtry3/zynthian-ui-synths.git"
-size: "1359928"
+size: "1384037"
 content: "zynthian-plugins/lv2-widgets/ui-synths.zyngui.lv2"
 description: |
   Touch workstation widgets for 30 existing LV2 synthesizers and effects.

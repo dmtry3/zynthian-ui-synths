@@ -1180,6 +1180,23 @@ class zynthian_widget_noize_mak3r(_ui_synths_common.SynthsWidgetBase):
             setattr(self, bank_kind, bank_idx)
             self._live_swap_encoders(self.active_tab)
 
+    def _step_subsection(self, delta):
+        t = self.active_tab
+        if t == "Osc":
+            self.osc_bank = (self.osc_bank + delta) % 3
+        elif t == "Filter":
+            self.flt_bank = (self.flt_bank + delta) % 2
+        elif t == "Env":
+            self.env_idx = (self.env_idx + delta) % 3
+        elif t == "LFO":
+            self.lfo_idx = (self.lfo_idx + delta) % 2
+        elif t == "FX":
+            self.fx_bank = (self.fx_bank + delta) % 3
+        elif t == "Perf":
+            self.perf_bank = (self.perf_bank + delta) % 3
+        self._live_swap_encoders(self.active_tab)
+        return True
+
     def _on_press(self, event):
         kind, payload = self._find_hit(event.x, event.y)
         self.drag_target = None

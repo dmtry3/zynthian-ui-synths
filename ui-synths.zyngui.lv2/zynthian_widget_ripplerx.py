@@ -1548,6 +1548,29 @@ class zynthian_widget_ripplerx(_ui_synths_common.SynthsWidgetBase):
             setattr(self, bank_kind, bank_idx)
             self._live_swap_encoders(self.active_tab)
 
+    def _step_subsection(self, delta):
+        t = self.active_tab
+        if t == "Couple":
+            self.couple_bank = (self.couple_bank + delta) % 3
+        elif t == "Model":
+            states = [(0, 0), (0, 1), (1, 0), (1, 1)]
+            cur = (self.res_idx, self.model_bank)
+            idx = states.index(cur) if cur in states else 0
+            self.res_idx, self.model_bank = states[(idx + delta) % len(states)]
+        elif t == "Body":
+            states = [(0, 0), (0, 1), (0, 2), (1, 0), (1, 1), (1, 2)]
+            cur = (self.res_idx, self.body_bank)
+            idx = states.index(cur) if cur in states else 0
+            self.res_idx, self.body_bank = states[(idx + delta) % len(states)]
+        elif t == "Mallet":
+            self.mallet_bank = (self.mallet_bank + delta) % 2
+        elif t == "Noise":
+            self.noise_bank = (self.noise_bank + delta) % 3
+        elif t == "VelMod":
+            self.vel_bank = (self.vel_bank + delta) % 5
+        self._live_swap_encoders(self.active_tab)
+        return True
+
     def _on_press(self, event):
         kind, payload = self._find_hit(event.x, event.y)
         self.drag_target = None

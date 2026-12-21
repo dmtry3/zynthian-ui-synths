@@ -420,6 +420,245 @@ class SynthsWidgetBase(zynthian_widget_base.zynthian_widget_base):
         self._next_refresh = 0.0
         super().show()
 
+    # ------------------------------------------------------------------
+    # Hardware navigation (Tomita V5 / Z2 / CUIA):
+    #   ALT disabled:
+    #     LEFT/RIGHT    -> standard chain rotation (never captured)
+    #     Short UP/DOWN -> rotate 2nd-level subsections (blocks)
+    #     Bold UP/DOWN  -> rotate 1st-level sections (screens/tabs)
+    #   ALT enabled:
+    #     LEFT/RIGHT    -> navigate 1st-level sections (screens/tabs)
+    # ------------------------------------------------------------------
+
+    @staticmethod
+    def _is_bold_param(params):
+        if not params:
+            return False
+        first = params[0] if isinstance(params, (list, tuple)) else params
+        return str(first).strip().upper() == "B"
+
+    def _is_alt_mode(self):
+        ctrl = getattr(self, "zyngui_control", None)
+        if ctrl is not None and hasattr(ctrl, "get_alt_mode"):
+            try:
+                if ctrl.get_alt_mode():
+                    return True
+            except Exception:
+                pass
+        if getattr(self, "zyngui", None) is not None and getattr(self.zyngui, "alt_mode", False):
+            return True
+        return False
+
+    def _has_param_editor(self):
+        ctrl = getattr(self, "zyngui_control", None)
+        return bool(ctrl is not None and getattr(ctrl, "param_editor_zctrl", None))
+
+    @staticmethod
+    def _switch_arrow_info(swi):
+        """Return (direction, is_push_bound) for a custom switch mapped to ARROW_UP/DOWN.
+
+        direction is -1 (UP), +1 (DOWN), or 0 (not an UP/DOWN arrow switch).
+        is_push_bound is True when the switch's 'P' (push) binding triggers ARROW_UP/DOWN.
+        """
+        try:
+            idx = int(swi) - 4
+            cfg = getattr(zynthian_gui_config, "custom_switch_ui_actions", None)
+            if not cfg or idx < 0 or idx >= len(cfg):
+                return 0, False
+            mapping = cfg[idx]
+            if not isinstance(mapping, dict):
+                return 0, False
+            dirs = set()
+            push_bound = False
+            for key in ("P", "S", "B"):
+                act = mapping.get(key)
+                if isinstance(act, str):
+                    words = act.strip().upper().split()
+                    if words and words[0] == "CUIA" and len(words) > 1:
+                        words = words[1:]
+                    if words:
+                        tok = words[0].removeprefix("CUIA_")
+                        if tok == "ARROW_UP":
+                            dirs.add(-1)
+                            if key == "P":
+                                push_bound = True
+                        elif tok == "ARROW_DOWN":
+                            dirs.add(1)
+                            if key == "P":
+                                push_bound = True
+            if len(dirs) == 1:
+                return next(iter(dirs)), push_bound
+        except Exception:
+            return 0, False
+        return 0, False
+
+    def _get_sections(self):
+        """Return ordered 1st-level section titles for this widget."""
+        if self._owned_screens:
+            return list(self._owned_screens.keys())
+        return []
+
+    def _on_widget_section(self):
+        """Return True when the active control page is one of the widget's compact sections."""
+        sections = self._get_sections()
+        if not sections:
+            return False
+        if not self._show_all_pages:
+            return True
+        try:
+            info = getattr(self.zyngui_control, "screen_info", None)
+            if info and len(info) >= 5 and info[3] is self.processor:
+                return info[2] in sections
+        except Exception:
+            pass
+        if self.processor:
+            idx = getattr(self.processor, "current_screen_index", 0)
+            return 0 <= idx < len(sections)
+        return True
+
+    def _has_subsections(self):
+        """Return True for widgets that define 2nd-level subsections/blocks."""
+        return type(self)._step_subsection is not SynthsWidgetBase._step_subsection
+
+    def _step_subsection(self, delta):
+        """Override in multi-level widgets to rotate 2nd-level blocks within active_tab.
+
+        Return True if handled (including a no-op on a single-block tab of a 2-level widget),
+        or False if the widget has no 2nd-level subsections.
+        """
+        return False
+
+    def _redraw_after_nav(self):
+        if hasattr(self, "last_snapshot"):
+            self.last_snapshot = None
+        if hasattr(self, "_draw") and getattr(self, "width", 0) >= 10 and getattr(self, "height", 0) >= 10:
+            try:
+                self._draw()
+            except Exception:
+                pass
+
+    def _rotate_section(self, delta):
+        """Rotate 1st-level widget sections (screens/tabs)."""
+        sections = self._get_sections()
+        if len(sections) <= 1:
+            return False
+        if not self._on_widget_section():
+            nxt = 0 if delta > 0 else len(sections) - 1
+        else:
+            cur = getattr(self, "active_tab", None)
+            idx = sections.index(cur) if cur in sections else 0
+            nxt = (idx + delta) % len(sections)
+        target = sections[nxt]
+        if hasattr(self, "sub_bank"):
+            self.sub_bank = 0
+        self.active_tab = target
+        if hasattr(self, "_live_swap"):
+            try:
+                self._live_swap(target)
+            except Exception:
+                pass
+        elif hasattr(self, "_live_swap_encoders"):
+            try:
+                self._live_swap_encoders(target)
+            except Exception:
+                pass
+        selected = False
+        if hasattr(self, "_select_page_by_title"):
+            try:
+                selected = bool(self._select_page_by_title(target))
+            except Exception:
+                selected = False
+        elif hasattr(self, "_select_page"):
+            try:
+                selected = bool(self._select_page(target))
+            except Exception:
+                selected = False
+        if not selected and self.processor and self._active_screens:
+            keys = list(self._active_screens.keys())
+            if target in keys:
+                self.processor.current_screen_index = keys.index(target)
+        if hasattr(self, "last_screen_title"):
+            self.last_screen_title = target
+        self._redraw_after_nav()
+        return True
+
+    def _handle_short_arrow(self, delta, from_cuia=False):
+        """Handle Short UP/DOWN: rotate 2nd-level subsections (or 1st-level if single-level)."""
+        sections = self._get_sections()
+        if not sections:
+            return False
+        if not self._on_widget_section():
+            # Viewing a raw LV2 page in 'A' mode: keep standard page stepping.
+            if from_cuia:
+                return False
+            ctrl = getattr(self, "zyngui_control", None)
+            if ctrl is not None:
+                fn = getattr(ctrl, "arrow_up" if delta < 0 else "arrow_down", None)
+                if callable(fn):
+                    fn()
+                    return True
+            return False
+        if self._has_subsections():
+            if self._step_subsection(delta):
+                self._redraw_after_nav()
+                return True
+        if len(sections) > 1:
+            return self._rotate_section(delta)
+        return False
+
+    def cuia_arrow_up(self, params=None):
+        """Bold UP -> previous 1st-level section; Short UP -> previous 2nd-level subsection."""
+        if self._has_param_editor():
+            return False
+        if self._is_bold_param(params):
+            return self._rotate_section(-1)
+        return self._handle_short_arrow(-1, from_cuia=True)
+
+    def cuia_arrow_down(self, params=None):
+        """Bold DOWN -> next 1st-level section; Short DOWN -> next 2nd-level subsection."""
+        if self._has_param_editor():
+            return False
+        if self._is_bold_param(params):
+            return self._rotate_section(1)
+        return self._handle_short_arrow(1, from_cuia=True)
+
+    def cuia_arrow_left(self, params=None):
+        """ALT + LEFT -> previous 1st-level section; ALT disabled -> chain navigation."""
+        if self._has_param_editor():
+            return False
+        if self._is_alt_mode():
+            return self._rotate_section(-1)
+        return False
+
+    def cuia_arrow_right(self, params=None):
+        """ALT + RIGHT -> next 1st-level section; ALT disabled -> chain navigation."""
+        if self._has_param_editor():
+            return False
+        if self._is_alt_mode():
+            return self._rotate_section(1)
+        return False
+
+    def switch(self, swi, t="S"):
+        """Handle physical UP/DOWN switches: defer Push so Short vs Bold can be distinguished."""
+        if self._has_param_editor():
+            return False
+        sections = self._get_sections()
+        if not sections:
+            return False
+        direction, push_bound = self._switch_arrow_info(swi)
+        if not direction:
+            return False
+        t_up = str(t).strip().upper()
+        if t_up == "P":
+            # Defer push-bound UP/DOWN until release so Bold rotates 1st-level sections
+            # without stepping a 2nd-level subsection first.
+            return push_bound
+        if t_up == "B":
+            return self._rotate_section(direction)
+        if t_up == "S":
+            return self._handle_short_arrow(direction, from_cuia=False)
+        return False
+
     def destroy(self):
         if self.processor and self.processor.ctrl_screens_dict is self._active_screens:
             self.processor.ctrl_screens_dict = self._original_screens

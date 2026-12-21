@@ -460,6 +460,26 @@ class zynthian_widget_calf_organ(_ui_synths_common.SynthsWidgetBase):
             pass
         return False
 
+    def _step_subsection(self, delta):
+        t = self.active_tab
+        if t == "Drawbars":
+            self.db_bank = (self.db_bank + delta) % 3
+        elif t == "Harmonic":
+            self.harm_idx = (self.harm_idx + delta) % 9
+        elif t == "Perc":
+            self.perc_bank = (self.perc_bank + delta) % 2
+        elif t == "Filter":
+            states = [(0, 0), (0, 1), (1, 0), (1, 1)]
+            cur = (self.flt_idx, self.flt_bank)
+            idx = states.index(cur) if cur in states else 0
+            self.flt_idx, self.flt_bank = states[(idx + delta) % len(states)]
+        elif t == "Env":
+            self.env_idx = (self.env_idx + delta) % 3
+        elif t == "Vib/EQ":
+            self.vib_bank = (self.vib_bank + delta) % 3
+        self._live_swap_encoders(self.active_tab)
+        return True
+
     def _follow_page(self):
         try:
             info = self.zyngui_control.screen_info
