@@ -33,27 +33,42 @@ workstation design. No new audio meters are added.
 The full-height, tabbed workstation layout is intentional: it has interactive
 sliders, 2D handles and module/bank selectors. Tab/bank changes keep the four
 physical encoders bound to the corresponding controls. Drag and double-tap
-behavior is preserved. By default, the visible page list contains only the
-compact workstation tabs (up to six per synth), with sub-banks and modules
-rebinding the existing four encoders. A compact top-right `A` toggle button in
-the widget header switches between this compact view and an expanded page list
-that appends all original raw LV2 pages (prefixing collisions with `· `). All
-plugin controllers remain intact; the original page map is retained internally
-for the `A` toggle and restored on widget destruction/hot reload. An out-of-range
-old page index resets to zero. Host filter,
-envelope and drawbar designations are preserved, so designated pages display
-Zynthian's standard graphs. Port symbols and LV2 port groups are not modified.
-Theme background, panel and text colors come from Zynthian; semantic tab accents
-retain the existing workstation palette.
+behavior is preserved. Host filter, envelope and drawbar designations are
+preserved, so designated pages display Zynthian's standard graphs. Port symbols
+and LV2 port groups are not modified. Theme background, panel and text colors
+come from Zynthian; semantic tab accents retain the workstation palette.
 
-Hardware navigation (Tomita V5/Z2 switches and CUIA):
-- **ALT mode disabled**: `LEFT`/`RIGHT` are never captured by the widget
-  (standard chain rotation); `Short UP`/`DOWN` rotate 2nd-level widget blocks /
-  subsections (falling back to sections on single-level effects, or raw pages
-  when viewing a raw page in `A` mode); `Bold UP`/`DOWN` rotate 1st-level
-  widget sections (tabs). Push-bound UP/DOWN switches are deferred until release
-  so Bold does not step a subsection before jumping sections.
-- **ALT mode enabled**: `LEFT`/`RIGHT` navigate 1st-level widget sections (tabs).
+In the current 2-widget trial stage, **only** `luftikus` and `ripplerx` are
+migrated to `zyngui.zynthian_widget_touch.ZynthianTouchWidget` (`touch_widget: true`
+in `widgets.json`):
+- Declarative `TouchSection` / `TouchSubpage` pages with automatic `More`
+  fallback (`include_remaining=True`, 8-control Active-Quad layout) instead of
+  a header `A` button, and clean `ctrl_screens_dict` restoration on `hide()`/`destroy()`.
+- `short_bold_cuias = ("arrow_up", "arrow_down")`: with ALT off, `LEFT`/`RIGHT`
+  are untouched, `Short UP`/`DOWN` step across subpages and sections without
+  wrapping, and `Bold UP`/`DOWN` (plus `ALT+LEFT`/`RIGHT`) jump top-level sections.
+- `open_picker` modal selection for multi-item enums and `focus_zctrl_page`
+  encoder rebinding on touch.
+
+The remaining **28 widgets** stay on `ui_synths_common.SynthsWidgetBase` with
+their existing compact workstation pages and top-right `A` toggle button for raw
+LV2 pages (`Short UP`/`DOWN` rotate 2nd-level blocks, push-bound switches defer
+until release so Bold does not step a subsection before jumping sections).
+
+## Next-stage plugin group completeness (R3)
+
+When migrating the remaining 28 widgets to `ZynthianTouchWidget` in the next
+stage, **every plugin group** (such as `calf`, `dragonfly`, `x42`, etc.) **MUST
+receive a complete LV2 plugin set** — not merely the partial subset currently in
+`ui-synths.zyngui.lv2/`. Specifically:
+- **`calf`** (currently 9 widgets: `calf_crusher`, `calf_multi_chorus`,
+  `calf_organ`, `calf_reverb`, `calf_saturator`, `calf_sidechain_compressor`,
+  `calf_stereo_tools`, `calf_tape_simulator`, `calf_transient_designer`) MUST be
+  audited against the full Calf LV2 suite and receive a complete plugin set.
+- **`dragonfly`** (currently 3 widgets: `dragonfly_hall_reverb`,
+  `dragonfly_plate_reverb`, `dragonfly_room_reverb` — missing e.g.
+  `Dragonfly Early Reflections`) MUST receive the complete Dragonfly Reverb LV2
+  plugin set.
 
 ## Lifecycle and rendering
 

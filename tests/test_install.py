@@ -77,7 +77,7 @@ class InstallTests(unittest.TestCase):
             installer.main(["install"] + args)
             dest = prefix / "zynthian-plugins/lv2-widgets" / installer.BUNDLE
             self.assertTrue((dest / "manifest.ttl").is_file())
-            self.assertEqual(len(list(dest.glob("zynthian_widget_*.py"))), 30)
+            self.assertEqual(len(list(dest.glob("zynthian_widget_*.py"))), 16)
             self.assertTrue((prefix / "config/lv2.stamp").is_file())
             (dest / "obsolete.py").write_text("old")
             installer.main(["install"] + args)

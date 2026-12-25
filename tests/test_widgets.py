@@ -205,7 +205,7 @@ class WidgetTests(unittest.TestCase):
         return widget, processor, sentinel
 
     def test_all_widgets_load_render_and_preserve_host_designations(self):
-        self.assertEqual(len(self.modules), 30)
+        self.assertEqual(len(self.modules), 16)
         with patch("time.monotonic", return_value=100):
             for module in self.modules:
                 with self.subTest(module=module.__name__):
@@ -280,7 +280,7 @@ class WidgetTests(unittest.TestCase):
     def test_bundle_references_all_modules_and_help(self):
         manifest = (BUNDLE / "manifest.ttl").read_text()
         widgets = json.loads((ROOT / "widgets.json").read_text())
-        self.assertEqual(len(widgets), 30)
+        self.assertEqual(len(widgets), 16)
         self.assertNotIn("lv2:Plugin", manifest.replace("# UI Synths: UIs for existing plugins, without duplicate lv2:Plugin declarations.", ""))
         for widget in widgets:
             self.assertIn("<" + widget["uri"] + "> ui:ui", manifest)
@@ -492,23 +492,23 @@ class WidgetTests(unittest.TestCase):
         self.assertEqual(aw.active_tab, "Early")
         self.assertEqual(aw.sub_bank, 0)
 
-        # 3) Single-level tabbed effect (Calf Reverb): Short & Bold rotate tabs; LEFT/RIGHT only with ALT
-        rev_mod = next(m for m in self.modules if m.__name__ == "zynthian_widget_calf_reverb")
+        # 3) Single-level tabbed effect (Shiroverb): Short & Bold rotate tabs; LEFT/RIGHT only with ALT
+        rev_mod = next(m for m in self.modules if m.__name__ == "zynthian_widget_shiroverb")
         rw, _, _ = self.make_widget(rev_mod)
         rw.zyngui_control.get_alt_mode = MagicMock(return_value=False)
         rw.zyngui_control.param_editor_zctrl = None
         rw.zyngui.alt_mode = False
         rw.set_widget_pages({t: [MagicMock()] for t in rev_mod.TABS})
-        rw.active_tab = "Space"
+        rw.active_tab = rev_mod.TABS[0]
         self.assertFalse(rw.cuia_arrow_left())
         self.assertFalse(rw.cuia_arrow_right())
         self.assertTrue(rw.cuia_arrow_down())
-        self.assertEqual(rw.active_tab, "EQ & Damp")
+        self.assertEqual(rw.active_tab, rev_mod.TABS[1])
         self.assertTrue(rw.cuia_arrow_up(["B"]))
-        self.assertEqual(rw.active_tab, "Space")
+        self.assertEqual(rw.active_tab, rev_mod.TABS[0])
         rw.zyngui_control.get_alt_mode.return_value = True
         self.assertTrue(rw.cuia_arrow_right())
-        self.assertEqual(rw.active_tab, "EQ & Damp")
+        self.assertEqual(rw.active_tab, rev_mod.TABS[1])
 
         # 4) All 10 multi-level widgets step cleanly across every tab without raising
         multi_names = {

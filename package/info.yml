@@ -4,14 +4,14 @@ icon: "Art/zui_control_widget_ripplerx.png"
 author: "dmtry3"
 license: "GPL-3.0-or-later"
 source_url: "https://github.com/dmtry3/zynthian-ui-synths.git"
-size: "1384037"
+size: "836227"
 content: "zynthian-plugins/lv2-widgets/ui-synths.zyngui.lv2"
 description: |
-  Touch workstation widgets for 30 existing LV2 synthesizers and effects.
+  Touch workstation widgets for 16 existing LV2 synthesizers and effects.
 
   Provides tabbed touch interfaces with 4-encoder synchronization, interactive filter/ADSR/transfer graphs, live LV2 output telemetry where available, an `ECO` CPU tamer for heavy synths, a header `A` toggle for raw plugin pages, and built-in HTML help for Zynthian Tomita.
 
-  - **7 synthesizers**: Monique, Vitalium, Vaporizer2, RipplerX, Noize Mak3r, OB-Xf, Calf Organ
-  - **23 effects**: YK Chorus, Calf Multi Chorus, Aether, Dragonfly Hall/Plate/Room, Calf Reverb, Shiroverb, Argotlunar2, TAL-Dub-3, CHOWTapeModel, Calf Tape Simulator, Calf Saturator, Calf Crusher, Temper, Luftikus, Calf Sidechain Compressor, Calf Transient Designer, Calf Stereo Tools, x42-comp (Mono/Stereo), x42-dpl (Mono/Stereo)
+  - **5 synthesizers**: Monique, Vitalium, Vaporizer2, Noize Mak3r, OB-Xf
+  - **11 effects**: YK Chorus, Aether, Shiroverb, Argotlunar2, TAL-Dub-3, CHOWTapeModel, Temper, x42-comp (Mono/Stereo), x42-dpl (Mono/Stereo)
 
-  Requires the corresponding LV2 plugins to be installed.
+  Dexed, Surge XT, Luftikus, RipplerX, Dragonfly Reverb (full 4-plugin suite), and Calf Studio Gear (full 51-plugin suite) have been migrated to standalone `.zyngui` repositories. Requires the corresponding LV2 plugins to be installed.

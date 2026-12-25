@@ -1,129 +1,14 @@
-# UI Synths (`zynthian-ui-synths`)
+# UI Synths (перенесено в отдельные репозитории `*.zyngui`)
 
-**🇬🇧 [English](README.md)** | **🇷🇺 Русский**
+Все виджеты из `zynthian-ui-synths` переведены на базовый класс `ZynthianTouchWidget` (`zyngui.zynthian_widget_touch`) с новым правилом навигации (`short_bold_cuias = ("arrow_up", "arrow_down")`) и вынесены в **19 отдельных проектов** (`~/projects/*.zyngui`):
 
-Кастомные тачскрин-оболочки для **Zynthian** (V5 800×480 и сенсорные экраны) с динамической привязкой 4 физических энкодеров, реальными шкалами DSP, живой визуализацией и LV2-бандлом виджетов Tomita.
+## Полные бандлы семейств (3)
+- `calf.zyngui` — Calf Studio Gear (все 51 LV2-плагин)
+- `dragonfly.zyngui` — Dragonfly Reverb (все 4 плагина: Early Reflections, Hall, Plate, Room)
+- `x42.zyngui` — x42 DSP (14 плагинов: Comp, DPL, EQ, Autotune, Whirl, IR Convolver)
 
----
+## Одиночные синты (8)
+- `dexed.zyngui`, `surge_xt.zyngui`, `ripplerx.zyngui`, `vaporizer2.zyngui`, `vitalium.zyngui`, `monique.zyngui`, `ob_xf.zyngui`, `noize_mak3r.zyngui`
 
-## Скриншоты
-
-| **RipplerX** | **Calf Multi Chorus** |
-| :---: | :---: |
-| ![RipplerX](screenshots/ripplerx.png) | ![Calf Multi Chorus](screenshots/calf_multi_chorus.png) |
-| **Dragonfly Hall Reverb** | |
-| ![Dragonfly Hall Reverb](screenshots/dragonfly_hall_reverb.png) | |
-
----
-
-## Ключевые особенности
-
-- **Touch-First UX (800×480)**: крупные элементы управления (`≥ 34–44 px`), комфортные отступы, плавное перетаскивание по всему экрану и **сброс двойным тапом** для слайдеров и 2D-пэдов.
-- **Двусторонняя синхронизация с 4 энкодерами**: переключение вкладок, суб-банков, осцилляторов, фильтров и эффектов мгновенно перепривязывает 4 физических энкодера Zynthian; вращение энкодеров и смена страниц сразу обновляют графику.
-- **Аутентичные шкалы DSP и живая визуализация**: реальные единицы (`Гц`/`кГц`, `мс`/`с`, `дБ`, полутона, доли такта), живые LV2-метры (где поддерживается движком), графики АЧХ фильтров, кривые ADSR, передаточные характеристики и осциллографы.
-- **Кнопка `ECO` (CPU Tamer)**: ограничение полифонии и оверсэмплинга для тяжёлых синтезаторов на Raspberry Pi в одно касание с восстановлением настроек пресета.
-- **Единый дизайн**: тёмная палитра Zynthian, цветовое кодирование вкладок и экономичная перерисовка `~16 FPS` с dirty-checking.
-
----
-
-## Синтезаторы (7)
-
-| Синтезатор | Файл виджета | Возможности |
-| --- | --- | --- |
-| **Monique** | `zynthian_widget_monique.py` | 6 вкладок (`Morph`, `Osc/FM`, `Filter`, `Env/LFO`, `Arp/Seq`, `EQ/FX`), 4 фейдера морфинга + MFO, 3 параллельных фильтра, 16-шаговый секвенсор, 7-полосный EQ |
-| **Vitalium** | `zynthian_widget_vitalium.py` | 6 вкладок (`Macro`, `Osc`, `Filter`, `Env`, `LFO`, `FX`), 3 осц. + сэмплер, 3 фильтра (F1/F2/FX), 6 ENV, 8 LFO/RND, 8 FX-модулей, `ECO` |
-| **Vaporizer2** | `zynthian_widget_vaporizer2.py` | 6 вкладок (`Macro`, `Osc`, `Filter`, `Env`, `LFO/Arp`, `FX`), матрица модуляции на 16 слотов, 4× WT осц. + сэмплер, 3× 62-модельных фильтра, 5 MSEG, 3 шины FX, `ECO` |
-| **RipplerX** | `zynthian_widget_ripplerx.py` | 6 вкладок (`Couple`, `Model`, `Body`, `Mallet`, `Noise`, `VelMod`), схема `A+B`/`A>B`, 12 акустических моделей, 16 молоточков, `ECO` |
-| **Noize Mak3r** | `zynthian_widget_noize_mak3r.py` | 6 вкладок (`Osc`, `Filter`, `Env`, `LFO`, `FX`, `Perf`), 2 осц. + sub, 11 моделей фильтров, 2D ADSR + Free AD, 2 LFO, Juno Chorus I/II + Reverb/Delay |
-| **OB-Xf** | `zynthian_widget_ob-xf.py` | 6 вкладок (`Osc`, `Filter`, `Env`, `LFO`, `Voices`, `Perf`), двойной VCO + X-Mod, морф-фильтр 2P + 4P/15 Xpander, панорамирование 8 голосов, `ECO` |
-| **Calf Organ** | `zynthian_widget_calf_organ.py` | 6 вкладок (`Drawbars`, `Harmonic`, `Perc`, `Filter`, `Env`, `Vib/EQ`), 9 цветных регистров Hammond B3 + 4 пресета, 36 волн, FM-перкуссия, `ECO` |
-
----
-
-## Аудиоэффекты (23 виджета)
-
-| Эффект | Файл(ы) виджета | Возможности |
-| --- | --- | --- |
-| **YK Chorus** | `zynthian_widget_yk_chorus.py` | Кнопки ретро-хоруса Juno-60 (`OFF` / `I` / `II` / `I+II`), живой осциллограф двойного LFO |
-| **Calf Multi Chorus** | `zynthian_widget_calf_multi_chorus.py` | 3 вкладки (`Chorus`, `Filter`, `I/O & Mix`), 8-голосный фазовый LFO и 2D-пэды полосовых фильтров |
-| **Aether** | `zynthian_widget_aether.py` | 4 вкладки (`Mix & Space`, `Early`, `Late`, `EQ & Sat`), ранние отражения + поздний хвост + АЧХ EQ |
-| **Dragonfly Hall / Plate / Room** | `zynthian_widget_dragonfly_*_reverb.py` | Отдельные оболочки для Hall, Plate и Room с 2D-пэдами `Size/Decay`, гребёнкой ранних отражений и шириной стерео |
-| **Calf Reverb** | `zynthian_widget_calf_reverb.py` | 3 вкладки (`Space`, `EQ & Damp`, `Mix & I/O`), 6 типов комнат, хвост затухания, EQ/демпфирование и 2D-пэд Wet×Dry |
-| **Shiroverb** | `zynthian_widget_shiroverb.py` | 2 вкладки (`Shimmer`, `Space & Tone`), кнопки питча шиммера (`-1 Oct`..`+1 Oct`), визуализация каскада шиммера |
-| **Argotlunar2** | `zynthian_widget_argotlunar2.py` | 5 вкладок (`Grains`, `Pitch`, `Filter`, `Env`, `Mix/Mod`) + `FREEZE`, живое гранулярное облако |
-| **TAL-Dub-3** | `zynthian_widget_tal-dub-3.py` | 3 вкладки (`Delay`, `Filter`, `Dub Mix`) + `x2 L`/`x2 R`/`LIVE`, панель синхронизации с темпом, таймлайн эхо и фильтр обратной связи |
-| **CHOWTapeModel** | `zynthian_widget_chowtapemodel.py` | 5 вкладок (`Tape`, `Wow/Flt`, `Loss`, `Degrade`, `Tone/Comp`) + `ECO`, живая петля гистерезиса B-H и кривая потерь головки |
-| **Calf Tape Simulator** | `zynthian_widget_calf_tape_simulator.py` | 3 вкладки (`Tape`, `Filter`, `I/O`), анимированные катушки, кривая head-bump и живые стерео VU/Clip-индикаторы |
-| **Calf Saturator** | `zynthian_widget_calf_saturator.py` | 3 вкладки (`Drive`, `Pre/Post`, `Tone & I/O`), живая кривая насыщения Tape↔Tube и Pre/Post EQ |
-| **Calf Crusher** | `zynthian_widget_calf_crusher.py` | 3 вкладки (`Crush`, `LFO`, `I/O & DC`), живой график ступенчатого квантования биткрашера |
-| **Temper** | `zynthian_widget_temper.py` | 2 вкладки (`Distort`, `Filter & Out`), кривая фазового дисторшна и 2D-пэд резонансного фильтра |
-| **Luftikus** | `zynthian_widget_luftikus.py` | 2 вкладки (`EQ Bands`, `Air & Master`), 6-полосная кривая Maag EQ4 с перетаскиваемыми узлами и Air Band (`2.5`–`40 кГц`) |
-| **Calf Sidechain Compressor** | `zynthian_widget_calf_sidechain_compressor.py` | 4 вкладки (`Comp`, `Time`, `S/C EQ`, `S/C Route`) + `SC` Listen, живой GR-метр, Ducking Scope и двухузловой S/C EQ |
-| **Calf Transient Designer** | `zynthian_widget_calf_transient_designer.py` | 3 вкладки (`Shape`, `Filter`, `I/O & Adv`) + `LISTEN`, два 2D-узла Attack/Release и детекторный HP/LP фильтр |
-| **Calf Stereo Tools** | `zynthian_widget_calf_stereo_tools.py` | 4 вкладки (`Stereo`, `M/S`, `Matrix`, `I/O`), живой гониометр, 2D-сцена Mid/Side и 7-режимная матрица |
-| **x42-comp (Mono / Stereo)** | `zynthian_widget_x42-comp_-_dynamic_compressor_{mono,stereo}.py` | 2 вкладки (`Comp`, `Time`) + `HOLD`, живая телеметрия RMS/Gain, кривая DARC с auto-makeup и скользящий осциллограф |
-| **x42-dpl (Mono / Stereo)** | `zynthian_widget_x42-dpl_-_digital_peak_limiter_{mono,stereo}.py` | 2 вкладки (`Limiter`, `Scope`) + `4x TRUE PEAK`, brickwall-кривая лимитера, GR-метр сверху вниз и 2-секундный осциллограф |
-
----
-
-## Установка (Tomita)
-
-Нужен Zynthian с поддержкой `zyngui:widget` (проверено по Tomita `314e5a05`).
-Бандл содержит **30 LV2-виджетов**, HTML-справку и общий код Canvas.
-Он дополняет установленные плагины, не устанавливая и не меняя их DSP-бинарники.
-Исходники находятся в [`ui-synths.zyngui.lv2/`](ui-synths.zyngui.lv2/), URI плагинов —
-в [`widgets.json`](widgets.json).
-
-```bash
-# Из клона на Zynthian:
-./install.sh --local
-
-# С компьютера по SSH:
-./install.sh root@zynthian.local
-
-# Проверка бандла без установки:
-./install.sh --check
-
-# Удаление только этого бандла:
-./install.sh root@zynthian.local --uninstall
-```
-
-Установка одной командой на Zynthian:
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/dmtry3/zynthian-ui-synths/main/install.sh | bash
-```
-
-Установщик копирует полный `ui-synths.zyngui.lv2` в
-`/zynthian/zynthian-plugins/lv2-widgets/` и обновляет `lv2.stamp`.
-Чтобы загрузить новую версию, откройте виджет снова. Перезапуск UI и перестроение
-базы движков не нужны. Для явного перезапуска оставлен флаг `--restart`.
-
-В списке остаются только компактные страницы оболочки: у синтезаторов — до шести
-тематических вкладок. Подбанки и модули внутри вкладки перепривязывают те же
-четыре энкодера, не добавляя страниц. Все контроллеры плагина остаются доступны
-виджету. Страницы с обозначениями фильтра, огибающей или drawbar показывают
-встроенные виджеты Zynthian. Элементы Canvas используются повторно; в Tk
-отправляются только изменившиеся координаты и свойства.
-
-## Миграция старых копий
-
-Пакет содержит только LV2-виджеты (`ui-synths.zyngui.lv2`) и не требует патчей
-`zynthian-ui`. При миграции известные старые бандлы проверяются по SHA-256 и
-сохраняются в `/zynthian/config/ui-synths-backups/`. Изменённые копии останавливают
-установку. Резервные копии остаются после удаления нового бандла.
-
-## Разработка и проверка
-
-```bash
-python3 tools/update_metadata.py  # после изменения widgets.json
-python3 -m unittest discover -s tests -v
-# Проверка с настоящим базовым классом Tomita:
-TOMITA_UI_DIR=/path/to/zynthian-ui python3 -m unittest discover -s tests -v
-```
-
-Тесты проверяют загрузку 30 виджетов, отрисовку вкладок, повторное использование
-Canvas, компактное число страниц, перепривязку подбанков, обозначения контроллеров, обновления x42,
-установку/обновление/удаление и восстановление прежнего бандла при ошибке замены.
-Tk заменён счётчиком операций; визуальная проверка на инструменте выполняется
-отдельно. Подробности — [`SPEC.md`](SPEC.md).
+## Одиночные эффекты (8)
+- `luftikus.zyngui`, `chowtapemodel.zyngui`, `aether.zyngui`, `argotlunar2.zyngui`, `tal_dub_3.zyngui`, `shiroverb.zyngui`, `temper.zyngui`, `yk_chorus.zyngui`
